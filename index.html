@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>咪历 MeNote v0.11.0-public-alpha.12</title>
+<title>咪历 MeNote v0.11.0-public-alpha.15</title>
 <meta name="theme-color" content="#F5F2EC">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -195,17 +195,17 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 /* world clock */
 .weather{margin-top:var(--s2);padding:var(--s3) 14px;border-top:1px solid var(--line-2);cursor:pointer;}
 .weather:hover{background:var(--surface-3);}
-.weather .loc{font-family:var(--font-serif);font-size:14px;font-weight:700;}
+.weather .loc{font-family:var(--font-serif);font-size:14px;font-weight:400;}
 .weather .now{display:flex;align-items:center;gap:8px;margin-top:5px;}
 .weather .now .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:20px;}
-.weather .now .t{font-size:13px;font-weight:600;}
+.weather .now .t{font-size:13px;font-weight:400;}
 .weather .sub{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.6;}
 .weather .sub.blue{color:var(--brand-blue);}
 
 /* world clock */
 .world-clock{padding:8px 12px;border-top:1px solid var(--line-2);position:relative;}
 .wc-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
-.wc-title{font-family:'Noto Serif SC',serif;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;}
+.wc-title{font-family:'Noto Serif SC',serif;font-size:13px;font-weight:400;color:var(--ink);white-space:nowrap;}
 .wc-add{margin-left:auto;width:22px;height:22px;border:1px solid var(--border);border-radius:3px;background:var(--paper2);color:var(--gold);font-size:16px;line-height:1;cursor:pointer;}
 .wc-add:hover{border-color:var(--gold);background:var(--gold-pale);}
 .wc-picker{display:none;position:absolute;top:36px;left:12px;right:12px;z-index:20;max-height:166px;overflow-y:auto;padding:5px;border:1px solid var(--border2);border-radius:4px;background:var(--paper);box-shadow:var(--shadow2);}
@@ -215,9 +215,9 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .wc-list{display:flex;flex-direction:column;gap:3px;}
 .wc-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto 12px;align-items:center;gap:5px;border-top:1px solid var(--border);padding:4px 0;}
 .wc-item:first-child{border-top:none;}
-.wc-city{font-size:11px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wc-city{font-size:11px;font-weight:400;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .wc-flag{font-size:14px;line-height:1;vertical-align:-1px;}
-.wc-time{font-family:'EB Garamond',serif;font-size:15px;font-weight:700;color:var(--red);line-height:1;}
+.wc-time{font-family:'EB Garamond',serif;font-size:15px;font-weight:400;color:var(--red);line-height:1;}
 .wc-date{font-size:10px;color:var(--ink3);}
 .wc-del{border:none;background:transparent;color:var(--ink3);font-size:12px;cursor:pointer;padding:0 1px;line-height:1;}
 .wc-del:hover{color:var(--red);}
@@ -317,15 +317,13 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .day.today .n{color:var(--brand-red);font-weight:700;}
 .day.sel{border-color:var(--brand-red);background:#F6E9E6;}
 .day.sel .n{color:var(--brand-red);font-weight:700;}
-.day.has-memo{background:var(--surface);}
-.day.has-memo.today{background:#FBF6EC;}
-.day.has-memo.sel{background:#F6E9E6;}
 .day.rest-day .n{color:var(--ink3);}
 .day.statutory-day .n{color:var(--brand-red);}
-.ddots{position:absolute;left:6px;right:6px;top:21px;display:flex;flex-direction:column;gap:1.5px;align-items:stretch;z-index:1;pointer-events:none;max-height:20px;overflow:hidden;}
-.ddots .dbar{height:3.5px;width:100%;border-radius:6px;opacity:.55;background:currentColor;color:inherit;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;}
-.day-lunar{position:absolute;top:3px;right:3px;z-index:3;font-size:7px;line-height:1;color:var(--ink3);font-weight:500;text-align:right;white-space:nowrap;max-width:20px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
-.day-holiday{position:absolute;left:3px;right:3px;bottom:2px;z-index:2;font-size:8px;line-height:1;color:var(--brand-red);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
+.ddots{position:absolute;left:50%;top:21px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,4px);grid-auto-rows:4px;gap:2px;justify-content:center;align-content:start;z-index:1;pointer-events:none;width:22px;max-height:22px;overflow:hidden;}
+.ddots .ddot{width:4px;height:4px;border-radius:50%;opacity:.8;box-shadow:0 0 0 1px rgba(255,255,255,.2);}
+.day-lunar{display:none;position:absolute;top:3px;right:3px;z-index:3;font-size:7px;line-height:1;color:var(--ink3);font-weight:500;text-align:right;white-space:nowrap;max-width:20px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
+.day-holiday{display:none;position:absolute;left:3px;right:3px;bottom:2px;z-index:2;font-size:8px;line-height:1;color:var(--brand-red);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
+.day.show-detail .day-lunar,.day.show-detail .day-holiday{display:block;}
 .day.work-day .day-holiday{color:var(--ink3);}
 /* Calendar bottom: outline list of day docs */
 #day-outline{
@@ -360,8 +358,8 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 /* doc outline row in calendar pane */
 .doc-ol-row{
   padding:4px 5px 4px calc(3px + var(--day-indent,0px));margin-bottom:2px;border-radius:var(--r);cursor:pointer;
-  font-size:12px;color:var(--ink2);display:flex;align-items:baseline;gap:3px;
-  border-left:2px solid transparent;transition:all .1s;position:relative;
+  font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:3px;
+  border-left:0;transition:all .1s;position:relative;
 }
 .doc-ol-row:hover{background:var(--paper2);color:var(--ink);}
 .doc-ol-row.active-doc{background:var(--paper2);color:var(--ink);}
@@ -371,15 +369,15 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .dor-m{background:var(--red-pale);color:var(--red);}
 .dor-n{background:var(--blue-pale);color:var(--blue);}
 .dor-t{background:var(--gold-pale);color:var(--gold);}
-.dor-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
+.dor-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;line-height:16px;}
 .dor-title.done{text-decoration:line-through;color:var(--ink3);}
 .pri-title{padding:1px 4px;border-radius:3px;color:var(--ink-1);}
 .pri-title-normal{background:var(--surface);}
 .pri-title-low{background:rgba(128,128,128,.34);}
 .pri-title-important{background:rgba(0,0,255,.5);}
 .pri-title-urgent{background:rgba(255,0,0,.5);}
-.day-tag-text{display:inline-flex;align-items:center;gap:3px;padding:0 3px 0 0;border:0;border-radius:0;background:transparent;color:var(--ink2);font-size:9px;font-weight:700;line-height:15px;flex-shrink:0;}
-.day-tag-text::before{content:'';display:inline-block;width:3px;height:14px;border-radius:3px;background:var(--tag-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--tag-color) 24%,transparent);}
+.day-tag-text{display:inline-flex;align-items:center;gap:3px;height:16px;padding:0 3px 0 0;border:0;border-radius:0;background:transparent;color:var(--ink2);font-size:9px;font-weight:700;line-height:16px;flex-shrink:0;}
+.day-tag-text::before{content:'';display:inline-block;width:3px;height:16px;border-radius:3px;background:var(--tag-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--tag-color) 24%,transparent);}
 .pri-badge{display:inline-flex;align-items:center;border:1px solid transparent;border-radius:3px;padding:0 4px;font-size:9px;line-height:15px;flex-shrink:0;}
 .pri-normal{background:#fff;border-color:var(--border2);color:var(--ink2);}
 .pri-low{background:rgba(154,144,136,.14);border-color:rgba(154,144,136,.45);color:var(--ink3);}
@@ -388,7 +386,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .todo-ol-row{
   padding:4px 5px 4px calc(3px + var(--day-indent,0px));margin-bottom:2px;border-radius:var(--r);cursor:pointer;
   font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:3px;transition:all .1s;
-  border-left:2px solid transparent;position:relative;
+  border-left:0;position:relative;
 }
 .todo-ol-row:hover{background:var(--paper2);}
 .todo-ol-row.active-doc{background:var(--paper2);color:var(--ink);}
@@ -415,7 +413,8 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .tl-fold-space{display:inline-block;width:14px;flex-shrink:0;}
 .day-notebook-row{margin:2px 0 2px 2px;padding:4px 5px 4px 7px;border-radius:var(--r);display:flex;align-items:center;gap:5px;color:var(--ink2);font-size:11px;cursor:pointer;background:color-mix(in srgb,var(--paper2) 64%,transparent);}
 .day-notebook-row:hover{background:var(--paper2);color:var(--ink);}
-.day-nb-mark{width:7px;height:14px;border-radius:3px;background:var(--nb-color,var(--brand-red));box-shadow:inset 0 0 0 1px rgba(42,36,32,.08);flex-shrink:0;}
+.day-nb-mark{position:relative;width:14px;height:14px;border-radius:2px;background:color-mix(in srgb,var(--nb-color,var(--brand-red)) 72%,#fff);box-shadow:inset 0 0 0 1px rgba(42,36,32,.15);flex-shrink:0;}
+.day-nb-mark::before{content:'';position:absolute;left:2px;right:2px;top:3px;height:1px;background:rgba(255,255,255,.75);box-shadow:0 3px 0 rgba(255,255,255,.55),0 6px 0 rgba(255,255,255,.42);}
 .day-nb-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:600;}
 .day-nb-count{flex-shrink:0;color:var(--ink3);font-size:10px;}
 .day-multi-bar{display:flex;align-items:center;gap:5px;margin-bottom:6px;padding:5px 6px;border:1px solid var(--border);border-radius:4px;background:var(--paper2);font-size:10px;color:var(--ink2);}
@@ -434,7 +433,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .todo-chk{width:13px;height:13px;border:1.5px solid var(--border2);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .13s;cursor:pointer;}
 .todo-chk.chkd{background:var(--blue);border-color:var(--blue);}
 .todo-chk.chkd::after{content:'✓';color:#fff;font-size:8px;}
-.todo-ttl{flex:1;text-align:left;}
+.todo-ttl{flex:1;text-align:left;line-height:16px;}
 .todo-ttl.done{text-decoration:line-through;color:var(--ink3);}
 .empty-day{padding:20px 14px;text-align:center;color:var(--ink3);font-size:11px;line-height:2;}
 
@@ -513,8 +512,9 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .rt-tb{
   padding:4px 8px;display:flex;gap:1px;border-bottom:1px solid var(--border);
   background:var(--paper2);flex-wrap:wrap;align-items:center;
+  overflow:visible;scrollbar-width:auto;
 }
-.rt-btn{min-height:24px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;border-radius:3px;padding:2px 5px;cursor:pointer;font-size:11px;line-height:1;color:var(--ink);transition:all .1s;}
+.rt-btn{height:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;border-radius:3px;padding:2px 5px;cursor:pointer;font-size:11px;line-height:1;color:var(--ink);transition:all .1s;box-sizing:border-box;}
 .rt-btn:hover{background:var(--border);border-color:var(--border2);}
 .rt-btn.act{background:var(--gold-pale);border-color:var(--gold);color:var(--gold);}
 .rt-align-btn{width:24px;font-size:15px;line-height:1;padding:2px 0;}
@@ -537,7 +537,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .rich-ed{
   flex:1;margin:10px 14px;padding:16px 20px;outline:none;color:var(--ink);
   font-family:'Noto Sans SC',sans-serif;font-size:13px;line-height:1.9;
-  overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:5px;
+  overflow-y:auto;background:#fff;border:0;border-radius:0;
 }
 .rich-ed p{margin:0;}
 .rich-ed h1{font-size:1.55em;margin:.55em 0 .35em;}
@@ -686,6 +686,10 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 /* legacy utility lists: reminder, recycle bin and archive */
 .rdoc{padding:9px 10px;margin-bottom:6px;border:1px solid var(--line-1);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;}
 .rdoc:hover{border-color:var(--brand-gold);background:var(--surface-2);}
+.rdoc.due-row{display:flex;align-items:flex-start;gap:7px;}
+.due-check{width:16px;height:16px;margin-top:1px;border:0;background:transparent;color:var(--ink3);font-size:13px;line-height:1;cursor:pointer;flex:0 0 16px;}
+.due-check:hover{color:var(--blue);}
+.due-body{flex:1;min-width:0;}
 .rdoc-title{font-size:13px;font-weight:600;color:var(--ink-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .rdoc-meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--ink-3);font-size:10px;}
 .utility-toolbar,.utility-multi-actions{display:flex;align-items:center;gap:5px;margin-bottom:7px;padding:5px 6px;border:1px solid var(--line-1);border-radius:var(--r-sm);background:var(--surface-2);font-size:10px;color:var(--ink-2);}
@@ -693,6 +697,8 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .utility-toolbar button,.utility-multi-actions button{padding:2px 6px;border:1px solid var(--line-1);border-radius:var(--r-xs);background:var(--surface);color:var(--ink-2);font-size:10px;cursor:pointer;}
 .utility-toolbar button.danger,.utility-multi-actions button.danger,.oab.danger{color:var(--brand-red);border-color:color-mix(in srgb,var(--brand-red) 28%,var(--surface));}
 .utility-row{padding:6px 5px;}
+.utility-row .body,.side-list-row>.body{min-width:0;text-align:left;}
+.utility-row .tt,.utility-row .meta,.side-list-row>.body>.tt,.side-list-row>.body>.meta{text-align:left;}
 .utility-row>input{width:13px;height:13px;align-self:center;accent-color:var(--brand-red);cursor:pointer;flex:0 0 13px;}
 /* Templates */
 .tpl-tabs{display:flex;gap:6px;margin-bottom:16px;}
@@ -951,8 +957,8 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
   /* editor: full screen feel */
   .mid-hdr{padding:12px 16px;}
   .mid-title{font-size:18px;}
-  .rt-tb{padding:8px 12px;gap:4px;overflow-x:auto;flex-wrap:nowrap;}
-  .rt-btn{padding:6px 10px;font-size:13px;}
+  .rt-tb{padding:8px 12px;gap:4px;overflow:visible;flex-wrap:wrap;}
+  .rt-btn{height:26px;min-height:26px;padding:4px 8px;font-size:13px;}
   .rich-ed{padding:16px;font-size:15px;line-height:2;}
   .ol-ed{padding:12px 16px;}
   .otxt{font-size:15px;}
@@ -1030,8 +1036,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
   .day{padding:3px 3px 0;}
   .day-ol-hdr{padding-left:9px;padding-right:7px;gap:5px;}
   .day-ol-btn{padding:3px 6px;}
-  .rt-tb{overflow-x:auto;flex-wrap:nowrap;}
-  .rt-tb::-webkit-scrollbar{height:4px;}
+  .rt-tb{overflow:visible;flex-wrap:wrap;}
   .mid-hdr{padding-left:10px;padding-right:10px;}
   .mid-meta{gap:4px 6px;}
   .right-body{padding:8px;}
@@ -1223,23 +1228,24 @@ button,input,select,textarea,a{touch-action:manipulation;}
 #col-right.collapsed{width:0!important;min-width:0!important;overflow:hidden;border:none;}
 
 .collapse-rail{
-  width:5px;flex-shrink:0;display:flex;flex-direction:column;
+  width:9px;flex-shrink:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;cursor:pointer;
   border:0;border-radius:0;
-  background:linear-gradient(to right,transparent 0 2px,var(--border2) 2px 3px,transparent 3px 100%);font-size:0;color:transparent;
+  background:linear-gradient(to right,transparent 0 4px,var(--border2) 4px 5px,transparent 5px 100%);
+  font-size:9px;color:var(--ink3);line-height:1;
   transition:all .15s;user-select:none;
 }
-.collapse-rail:hover{background:linear-gradient(to right,transparent 0 1px,var(--brand-gold) 1px 4px,transparent 4px 100%);color:transparent;}
+.collapse-rail:hover{background:linear-gradient(to right,transparent 0 3px,var(--brand-gold) 3px 6px,transparent 6px 100%);color:var(--brand-red);}
 
 /* source: src/styles/quick-todo.css */
 /* ── QUICK-TODO (inline action card in timeline) ─────────────── */
 .quick-todo-wrap{padding:8px 10px 0;}
 .quick-todo-box{
-  border:1px solid rgba(42,90,106,.25);border-left:4px solid var(--blue);border-radius:var(--r);
-  padding:8px;background:var(--blue-pale);
+  border:1px solid rgba(123,29,29,.25);border-left:4px solid var(--red);border-radius:var(--r);
+  padding:8px;background:var(--red-pale);
   display:flex;flex-direction:column;gap:6px;
 }
-.qt-title{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--blue);}
+.qt-title{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--red);}
 .qt-title span{font-size:9px;font-weight:400;color:var(--ink3);}
 .qt-main{display:flex;gap:6px;align-items:center;}
 .qt-inp{
@@ -1248,12 +1254,18 @@ button,input,select,textarea,a{touch-action:manipulation;}
 }
 .qt-inp::placeholder{color:var(--ink3);}
 .qt-send{
-  background:var(--blue);border:none;border-radius:3px;
+  background:var(--red);border:none;border-radius:3px;
   color:#fff;font-size:11px;padding:3px 8px;cursor:pointer;
   font-family:'Noto Sans SC',sans-serif;transition:background .12s;white-space:nowrap;
 }
-.qt-send:hover{background:var(--red);}
+.qt-send:hover{background:var(--gold);}
 .qt-opts{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.qt-details{border-top:1px solid rgba(123,29,29,.12);padding-top:4px;}
+.qt-details summary{cursor:pointer;list-style:none;color:var(--red);font-size:10px;line-height:1.2;display:inline-flex;align-items:center;gap:4px;}
+.qt-details summary::-webkit-details-marker{display:none;}
+.qt-details summary::before{content:'▶';font-size:8px;color:var(--red);}
+.qt-details[open] summary::before{content:'▼';}
+.qt-details:not([open]) .qt-opts{display:none;}
 .qt-sel{
   border:1px solid var(--border);border-radius:3px;
   background:var(--paper);color:var(--ink2);font-size:10px;
@@ -1281,8 +1293,9 @@ button,input,select,textarea,a{touch-action:manipulation;}
 /* ── FONT SIZE CONTROL ───────────────────────────────────────── */
 .rt-fz{
   background:var(--paper);border:1px solid var(--border);border-radius:3px;
-  height:24px;color:var(--ink);font-size:11px;padding:2px 4px;
+  height:24px;min-height:24px;color:var(--ink);font-size:11px;padding:2px 4px;
   font-family:'Noto Sans SC',sans-serif;outline:none;width:56px;cursor:pointer;text-align:center;text-align-last:center;
+  box-sizing:border-box;
 }
 .rt-color-picker{
   width:22px;height:22px;border:1px solid var(--border);border-radius:3px;
@@ -1321,7 +1334,7 @@ button,input,select,textarea,a{touch-action:manipulation;}
 .rt-custom-color{position:relative;width:18px;height:18px;border:1px dashed var(--border2);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--ink3);cursor:pointer;font-size:13px;overflow:hidden;}
 .rt-custom-color .rt-color-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
 .rt-highlight-menu{position:relative;display:flex;align-items:center;}
-.rt-highlight-trigger{position:relative;min-width:27px;font-size:13px;}
+.rt-highlight-trigger{position:relative;min-width:27px;font-size:13px;gap:3px;}
 .rt-icon-emoji,.rt-icon-check{width:27px;height:23px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;}
 .rt-icon-emoji{font-size:19px;}
 .rt-icon-check{font-size:18px;}
@@ -1338,6 +1351,9 @@ button,input,select,textarea,a{touch-action:manipulation;}
 .rt-no-highlight{display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--red);font-size:13px;}
 .rt-attach-btn{gap:4px;}
 .native-paperclip-icon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+.rt-table-btn{gap:4px;}
+.office-table-icon{display:inline-grid;width:15px;height:15px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;border:1.4px solid currentColor;padding:1px;box-sizing:border-box;}
+.office-table-icon i{display:block;background:currentColor;box-shadow:4px 0 0 currentColor,8px 0 0 currentColor,0 4px 0 currentColor,4px 4px 0 currentColor,8px 4px 0 currentColor,0 8px 0 currentColor,4px 8px 0 currentColor,8px 8px 0 currentColor;width:1px;height:1px;}
 .office-paperclip-icon{position:relative;display:inline-block;width:16px;height:16px;flex:0 0 16px;overflow:visible;}
 .office-paperclip-icon::before{content:'';position:absolute;left:5px;top:1px;width:7px;height:12px;border:1.6px solid currentColor;border-radius:7px;transform:rotate(18deg);}
 .office-paperclip-icon i{position:absolute;left:3px;top:4px;width:6px;height:9px;border:1.4px solid currentColor;border-radius:6px;transform:rotate(18deg);}
@@ -1836,14 +1852,17 @@ button,input,select,textarea,a{touch-action:manipulation;}
         <div class="quick-todo-box">
           <div class="qt-title">快速 Todo <span>快速记录行动</span></div>
           <div class="qt-main">
-            <input class="qt-inp" id="qt-inp" placeholder="输入行动事项…" onkeydown="if(event.key==='Enter')quickTodo()">
+            <input class="qt-inp" id="qt-inp" placeholder="输入想法、Todo" onkeydown="if(event.key==='Enter')quickTodo()">
             <button class="qt-send" onclick="quickTodo()" title="添加待办事项">＋</button>
           </div>
-          <div class="qt-opts">
-            <select class="qt-sel" id="qt-tag"><option value="">无标签</option></select>
-            <select class="qt-sel" id="qt-notebook" onchange="refreshQuickTodoSectionSel()" title="所属笔记本"></select>
-            <select class="qt-sel" id="qt-section" title="所属分区"></select>
-          </div>
+          <details class="qt-details">
+            <summary>设置</summary>
+            <div class="qt-opts">
+              <select class="qt-sel" id="qt-tag"><option value="">无标签</option></select>
+              <select class="qt-sel" id="qt-notebook" onchange="refreshQuickTodoSectionSel()" title="所属笔记本"></select>
+              <select class="qt-sel" id="qt-section" title="所属分区"></select>
+            </div>
+          </details>
         </div>
       </div>
       <div class="right-tabs" data-module="SIDE.TABS">
@@ -1875,6 +1894,7 @@ button,input,select,textarea,a{touch-action:manipulation;}
           <label><span>笔记本</span><select class="mf-sel" id="td-notebook" onchange="refreshTodoModalSectionSel()"></select></label>
           <label><span>分区</span><select class="mf-sel" id="td-section"></select></label>
           <label class="todo-capture-due"><span>截止</span><input class="mf-sel todo-capture-field" type="datetime-local" id="td-due"></label>
+          <label><span>重复</span><select class="mf-sel" id="td-repeat"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select></label>
           <label class="todo-capture-rem"><span>提醒</span><div><input id="td-rem-enabled" type="checkbox" onchange="toggleTodoModalReminder(this.checked)"><input class="mf-sel todo-rem-value" id="td-rem" type="number" min="0" step="1" value="10" disabled><select class="mf-sel todo-rem-unit" id="td-rem-unit" disabled></select></div></label>
         </div>
       </details>
@@ -2220,9 +2240,9 @@ window.dispatchEvent(new CustomEvent('menote:runtime-ready',{detail:window.MeNot
 Object.assign(__exports,{});
 },
 "src/modules/config/version.js":function(__require,__exports){
-const APP_VERSION='v0.11.0-public-alpha.12';
-const BUILD_VERSION='v0.11.0-public-alpha.12-demo.20260606.1';
-const BUILD_DATE='2026-06-06';
+const APP_VERSION='v0.11.0-public-alpha.15';
+const BUILD_VERSION='v0.11.0-public-alpha.15-demo.20260607.1';
+const BUILD_DATE='2026-06-07';
 const DATA_SCHEMA_VERSION=3;
 const STORAGE_KEY='menote_store_v3';
 const LEGACY_STORAGE_KEYS=['menote_store_v2','menote_store_v1','menote_v057'];
@@ -2818,7 +2838,7 @@ function createRecordDefaults({defaultTag='工作'}={}){
   }
 
   function createTodo(record={}){
-    return {...record,tags:tags(record.tags),checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,workTimer:record.workTimer||null};
+    return {...record,tags:tags(record.tags),checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   function normalizeDocument(record={}){
@@ -2826,7 +2846,7 @@ function createRecordDefaults({defaultTag='工作'}={}){
   }
 
   function normalizeTodo(record={}){
-    return {...record,tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,workTimer:record.workTimer||null};
+    return {...record,tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   return {defaultTag,createDocument,createTodo,normalizeDocument,normalizeTodo};
@@ -12435,8 +12455,8 @@ Object.assign(__exports,{"createLicenseService":createLicenseService});
 
 // source: src/core/store.js
 // ── STORE ──────────────────────────────────────────────────────
-const APP_VERSION='v0.11.0-public-alpha.12';
-const DEMO_VERSION='v0.11.0-public-alpha.12-demo.20260606.1';
+const APP_VERSION='v0.11.0-public-alpha.15';
+const DEMO_VERSION='v0.11.0-public-alpha.15-demo.20260607.1';
 const DATA_SCHEMA_VERSION=window.MeNoteRuntime?.version.DATA_SCHEMA_VERSION||1;
 const STORAGE_KEY=window.MeNoteRuntime?.version.STORAGE_KEY||'menote_store_v3';
 const LEGACY_STORAGE_KEY='menote_v057';
@@ -12452,39 +12472,39 @@ const THEMES={
   '古籍棕':{'--paper':'#F6F1E7','--paper2':'#EDE3CF','--paper3':'#E5D6BC','--rail':'#F0E8D8','--ink':'#33271D','--ink2':'#665747','--ink3':'#9E8E79','--red':'#6E4B2A','--red2':'#5B3E23','--red-pale':'#EFE3D5','--gold':'#8A682E','--gold-pale':'#F5EDCC','--border':'#DDD0B9','--border2':'#C7B598','--blue':'#526B73','--blue-pale':'#E1EAEB'},
 };
 const DEFAULT_WORLD_CLOCKS=[
-  {id:'cn-shanghai',flag:'🇨🇳',name:'中国',tz:'Asia/Shanghai'},
+  {id:'cn-shanghai',flag:'🇨🇳',name:'中国 · 上海',tz:'Asia/Shanghai'},
   {id:'us-ny',flag:'🇺🇸',name:'美国 · 纽约',tz:'America/New_York'},
   {id:'us-la',flag:'🇺🇸',name:'美国 · 洛杉矶',tz:'America/Los_Angeles'},
   {id:'us-chicago',flag:'🇺🇸',name:'美国 · 芝加哥',tz:'America/Chicago'},
-  {id:'uk-london',flag:'🇬🇧',name:'英国',tz:'Europe/London'},
-  {id:'de-berlin',flag:'🇩🇪',name:'德国',tz:'Europe/Berlin'},
-  {id:'fr-paris',flag:'🇫🇷',name:'法国',tz:'Europe/Paris'},
-  {id:'it-rome',flag:'🇮🇹',name:'意大利',tz:'Europe/Rome'},
-  {id:'es-madrid',flag:'🇪🇸',name:'西班牙',tz:'Europe/Madrid'},
-  {id:'nl-amsterdam',flag:'🇳🇱',name:'荷兰',tz:'Europe/Amsterdam'},
-  {id:'ch-zurich',flag:'🇨🇭',name:'瑞士',tz:'Europe/Zurich'},
-  {id:'se-stockholm',flag:'🇸🇪',name:'瑞典',tz:'Europe/Stockholm'},
+  {id:'uk-london',flag:'🇬🇧',name:'英国 · 伦敦',tz:'Europe/London'},
+  {id:'de-berlin',flag:'🇩🇪',name:'德国 · 柏林',tz:'Europe/Berlin'},
+  {id:'fr-paris',flag:'🇫🇷',name:'法国 · 巴黎',tz:'Europe/Paris'},
+  {id:'it-rome',flag:'🇮🇹',name:'意大利 · 罗马',tz:'Europe/Rome'},
+  {id:'es-madrid',flag:'🇪🇸',name:'西班牙 · 马德里',tz:'Europe/Madrid'},
+  {id:'nl-amsterdam',flag:'🇳🇱',name:'荷兰 · 阿姆斯特丹',tz:'Europe/Amsterdam'},
+  {id:'ch-zurich',flag:'🇨🇭',name:'瑞士 · 苏黎世',tz:'Europe/Zurich'},
+  {id:'se-stockholm',flag:'🇸🇪',name:'瑞典 · 斯德哥尔摩',tz:'Europe/Stockholm'},
   {id:'ru-moscow',flag:'🇷🇺',name:'俄罗斯 · 莫斯科',tz:'Europe/Moscow'},
-  {id:'za-johannesburg',flag:'🇿🇦',name:'南非',tz:'Africa/Johannesburg'},
-  {id:'br-sao-paulo',flag:'🇧🇷',name:'巴西',tz:'America/Sao_Paulo'},
-  {id:'mx-mexico-city',flag:'🇲🇽',name:'墨西哥',tz:'America/Mexico_City'},
+  {id:'za-johannesburg',flag:'🇿🇦',name:'南非 · 约翰内斯堡',tz:'Africa/Johannesburg'},
+  {id:'br-sao-paulo',flag:'🇧🇷',name:'巴西 · 圣保罗',tz:'America/Sao_Paulo'},
+  {id:'mx-mexico-city',flag:'🇲🇽',name:'墨西哥 · 墨西哥城',tz:'America/Mexico_City'},
   {id:'ca-toronto',flag:'🇨🇦',name:'加拿大 · 多伦多',tz:'America/Toronto'},
   {id:'ca-vancouver',flag:'🇨🇦',name:'加拿大 · 温哥华',tz:'America/Vancouver'},
   {id:'au-sydney',flag:'🇦🇺',name:'澳大利亚 · 悉尼',tz:'Australia/Sydney'},
   {id:'au-perth',flag:'🇦🇺',name:'澳大利亚 · 珀斯',tz:'Australia/Perth'},
-  {id:'nz-auckland',flag:'🇳🇿',name:'新西兰',tz:'Pacific/Auckland'},
-  {id:'jp-tokyo',flag:'🇯🇵',name:'日本',tz:'Asia/Tokyo'},
-  {id:'kr-seoul',flag:'🇰🇷',name:'韩国',tz:'Asia/Seoul'},
-  {id:'sg-singapore',flag:'🇸🇬',name:'新加坡',tz:'Asia/Singapore'},
-  {id:'th-bangkok',flag:'🇹🇭',name:'泰国',tz:'Asia/Bangkok'},
-  {id:'vn-ho-chi-minh',flag:'🇻🇳',name:'越南',tz:'Asia/Ho_Chi_Minh'},
-  {id:'my-kuala-lumpur',flag:'🇲🇾',name:'马来西亚',tz:'Asia/Kuala_Lumpur'},
+  {id:'nz-auckland',flag:'🇳🇿',name:'新西兰 · 奥克兰',tz:'Pacific/Auckland'},
+  {id:'jp-tokyo',flag:'🇯🇵',name:'日本 · 东京',tz:'Asia/Tokyo'},
+  {id:'kr-seoul',flag:'🇰🇷',name:'韩国 · 首尔',tz:'Asia/Seoul'},
+  {id:'sg-singapore',flag:'🇸🇬',name:'新加坡 · 新加坡',tz:'Asia/Singapore'},
+  {id:'th-bangkok',flag:'🇹🇭',name:'泰国 · 曼谷',tz:'Asia/Bangkok'},
+  {id:'vn-ho-chi-minh',flag:'🇻🇳',name:'越南 · 胡志明市',tz:'Asia/Ho_Chi_Minh'},
+  {id:'my-kuala-lumpur',flag:'🇲🇾',name:'马来西亚 · 吉隆坡',tz:'Asia/Kuala_Lumpur'},
   {id:'id-jakarta',flag:'🇮🇩',name:'印度尼西亚 · 雅加达',tz:'Asia/Jakarta'},
-  {id:'ph-manila',flag:'🇵🇭',name:'菲律宾',tz:'Asia/Manila'},
-  {id:'in-kolkata',flag:'🇮🇳',name:'印度',tz:'Asia/Kolkata'},
-  {id:'ae-dubai',flag:'🇦🇪',name:'阿联酋',tz:'Asia/Dubai'},
-  {id:'tr-istanbul',flag:'🇹🇷',name:'土耳其',tz:'Europe/Istanbul'},
-  {id:'eg-cairo',flag:'🇪🇬',name:'埃及',tz:'Africa/Cairo'},
+  {id:'ph-manila',flag:'🇵🇭',name:'菲律宾 · 马尼拉',tz:'Asia/Manila'},
+  {id:'in-kolkata',flag:'🇮🇳',name:'印度 · 加尔各答',tz:'Asia/Kolkata'},
+  {id:'ae-dubai',flag:'🇦🇪',name:'阿联酋 · 迪拜',tz:'Asia/Dubai'},
+  {id:'tr-istanbul',flag:'🇹🇷',name:'土耳其 · 伊斯坦布尔',tz:'Europe/Istanbul'},
+  {id:'eg-cairo',flag:'🇪🇬',name:'埃及 · 开罗',tz:'Africa/Cairo'},
 ];
 const DEFAULT_WORLD_CLOCK_IDS=['us-ny'];
 const RECOMMENDED_DATA_DIR='/Volumes/Lexar 1T/Documents/MeNote';
@@ -12989,6 +13009,8 @@ document.addEventListener('click',event=>{
 
 // source: src/ui/calendar.js
 // ── CALENDAR ───────────────────────────────────────────────────
+let calendarDetailVisible=false;
+const calendarLunarLabelCache=new Map();
 function renderCal(){
   const monthView=window.MeNoteRuntime.integrations.calendarMonths.grid(cY,cM,today);
   cY=monthView.year;cM=monthView.month;
@@ -12996,26 +13018,26 @@ function renderCal(){
   if(yearInput)yearInput.value=String(cY);
   if(monthInput)monthInput.value=String(cM);
   const g=document.getElementById('cgrid');g.innerHTML='';
+  g.classList.toggle('calendar-detail-visible',calendarDetailVisible);
   monthView.cells.forEach(day=>g.appendChild(mkCd(day)));
 }
 function mkCd(day){
   const ds=day.dateString;
   const docs=docsFor(ds),todos=todosFor(ds);
   const c=docs.length+todos.length>0;
-  const hasMemo=docs.some(item=>item.type==='memo');
   const holiday=calendarHolidayInfo(ds);
   const el=document.createElement('div');
-  el.className='day'+(day.outside?' out':'')+(day.isToday?' today':'')+(ds===selD?' sel':'')+(isCalendarRestDay(ds)?' rest-day':'')+(holiday.isWork?' work-day':'')+(holiday.isHoliday?' statutory-day':'')+(c?' has-c':'')+(hasMemo&&!day.outside?' has-memo':'');
+  el.className='day'+(day.outside?' out':'')+(day.isToday?' today':'')+(ds===selD?' sel':'')+(calendarDetailVisible?' show-detail':'')+(isCalendarRestDay(ds)?' rest-day':'')+(holiday.isWork?' work-day':'')+(holiday.isHoliday?' statutory-day':'')+(c?' has-c':'');
   el.onclick=()=>selDate(ds);
   if(c&&!day.outside){
     const dots=document.createElement('div');dots.className='ddots';
     const records=[...docs,...todos].sort(calendarDotSort);
     calendarDotRows(docs,todos).forEach(row=>{
-      const bar=document.createElement('span');
-      bar.className='dbar';
-      bar.dataset.kind=row.kind;
-      bar.style.color=row.color;
-      dots.appendChild(bar);
+      const dot=document.createElement('span');
+      dot.className='ddot';
+      dot.dataset.kind=row.kind;
+      dot.style.backgroundColor=row.color;
+      dots.appendChild(dot);
     });
     dots.title=`${records.length} 条记录`;
     el.appendChild(dots);
@@ -13036,20 +13058,25 @@ function mkCd(day){
   return el;
 }
 function calendarLunarLabel(date){
+  const key=fmtD(date);
+  if(calendarLunarLabelCache.has(key))return calendarLunarLabelCache.get(key);
+  let value='';
   try{
     if(typeof Solar==='undefined')return '';
     const lunar=Solar.fromDate(date).getLunar();
     const day=lunar.getDayInChinese();
-    return day==='初一'?`${lunar.getMonthInChinese()}月`:day;
-  }catch(_error){return '';}
+    value=day==='初一'?`${lunar.getMonthInChinese()}月`:day;
+  }catch(_error){value='';}
+  calendarLunarLabelCache.set(key,value);
+  return value;
 }
 function calendarDotRows(docs,todos){
   const items=[
-    ...docs.filter(item=>item.type==='memo').map(item=>({kind:'memo',color:itemTagColor(item),sort:calendarDotSortValue(item)})),
-    ...todos.map(item=>({kind:'todo',color:itemTagColor(item),sort:calendarDotSortValue(item)})),
-    ...docs.filter(item=>item.type==='note').map(item=>({kind:'note',color:itemTagColor(item),sort:calendarDotSortValue(item)}))
+    ...docs.filter(item=>item.type==='memo').map(item=>({kind:'memo',color:calendarDotColor(item),sort:calendarDotSortValue(item)})),
+    ...todos.map(item=>({kind:'todo',color:calendarDotColor(item),sort:calendarDotSortValue(item)})),
+    ...docs.filter(item=>item.type==='note').map(item=>({kind:'note',color:calendarDotColor(item),sort:calendarDotSortValue(item)}))
   ];
-  return items.sort((a,b)=>({memo:0,todo:1,note:2}[a.kind]-{memo:0,todo:1,note:2}[b.kind])||a.sort.localeCompare(b.sort)).slice(0,4);
+  return items.sort((a,b)=>({memo:0,todo:1,note:2}[a.kind]-{memo:0,todo:1,note:2}[b.kind])||a.sort.localeCompare(b.sort)).slice(0,16);
 }
 function calendarDotPriority(item){
   if(item?.type==='memo')return 0;
@@ -13066,7 +13093,9 @@ function calendarDotSortValue(item){
   return String(item.createdAt||item.updatedAt||item.id||'');
 }
 function calendarDotColor(item){
-  return itemTagColor(item);
+  if(item?.type==='memo')return '#FF0000';
+  if(item?.type==='note')return '#18A0FF';
+  return '#D4AF37';
 }
 function isCalendarRestDay(dateString){
   const date=parseD(dateString);
@@ -13085,7 +13114,10 @@ function jumpCalendarMonth(){
   cY=next.year;cM=next.month;renderCal();
 }
 function goToday(){cY=today.getFullYear();cM=today.getMonth();selD=fmtD(today);renderCal();renderDayOutline();renderRight();}
-function selDate(ds){selD=ds;renderCal();renderDayOutline();renderRight();}
+function selDate(ds){
+  calendarDetailVisible=!calendarDetailVisible;
+  selD=ds;renderCal();renderDayOutline();renderRight();
+}
 
 // source: src/ui/day-outline.js
 // ── DAY OUTLINE (bottom of cal column) ────────────────────────
@@ -13241,17 +13273,16 @@ function renderDayOutline(){
     el.innerHTML='<div class="empty-day">当日暂无内容<br>可用上方按钮或底部快捷栏新建</div>';return;
   }
   let h=syncConflictZoneHtml()+dayMultiBar();
-  const rowStyle=item=>`style="border-left-color:${itemTagColor(item)}"`;
   const group=(kind,label,count)=>`<button class="day-outline-group" onclick="toggleDayOutlineGroup('${kind}')" title="${dayOutlineGroupCollapsed[kind]?'展开':'折叠'}${label}"><span class="day-outline-group-arrow">${dayOutlineGroupCollapsed[kind]?'▶':'▼'}</span><span>${label}</span><b>${count}</b></button>`;
   const dragAttrs=(kind,id)=>`draggable="true" ondragstart="dayDragStart(event,'${kind}','${id}')" ondragover="dayDragOver(event,'${kind}','${id}')" ondragleave="dayDragLeave(event)" ondrop="dayDrop(event,'${kind}','${id}')" ondragend="dayDragEnd()"`;
   if(memos.length)h+=group('memo','日程',memos.length);
-  if(memos.length&&!dayOutlineGroupCollapsed.memo)dayHierarchyRows(memos).forEach(({item:doc,depth,hasChildren})=>{h+=`<div class="doc-ol-row ${curDoc&&curDoc.id===doc.id?'active-doc':''}" style="border-left-color:${itemTagColor(doc)};--day-indent:${depth*12}px" ${dragAttrs('doc',doc.id)} onclick="openDayItem('doc','${doc.id}')" title="单击编辑；拖到另一条日程上可调整层级">${dayRowCheckbox('doc',doc.id)}${dayFoldButton('doc',doc,hasChildren)}<button class="day-todo-state ${doc.checked?'done':''}" onclick="event.stopPropagation();toggleDocChecked('${doc.id}')" title="${doc.checked?'标记为未完成':'标记为已完成'}">${doc.checked?'✓':'□'}</button>${doc.pinned?'<span class="day-pin">📌</span>':''}${dayTagText(doc)}<span class="dor-title ${priorityTitleClass(doc)}">${esc(doc.title||'无标题')}</span>${dayRowMenu('doc',doc.id,doc,hasChildren)}</div>`;});
+  if(memos.length&&!dayOutlineGroupCollapsed.memo)dayHierarchyRows(memos).forEach(({item:doc,depth,hasChildren})=>{h+=`<div class="doc-ol-row ${curDoc&&curDoc.id===doc.id?'active-doc':''}" style="--day-indent:${depth*12}px" ${dragAttrs('doc',doc.id)} onclick="openDayItem('doc','${doc.id}')" title="单击编辑；拖到另一条日程上可调整层级">${dayRowCheckbox('doc',doc.id)}${dayFoldButton('doc',doc,hasChildren)}<button class="day-todo-state ${doc.checked?'done':''}" onclick="event.stopPropagation();toggleDocChecked('${doc.id}')" title="${doc.checked?'标记为未完成':'标记为已完成'}">${doc.checked?'✓':'□'}</button>${doc.pinned?'<span class="day-pin">📌</span>':''}${dayTagText(doc)}<span class="dor-title ${priorityTitleClass(doc)}">${esc(doc.title||'无标题')}</span>${dayRowMenu('doc',doc.id,doc,hasChildren)}</div>`;});
   if(notes.length)h+=group('note','笔记',notes.length);
   if(notes.length&&!dayOutlineGroupCollapsed.note){
-    dayHierarchyRows(notes).forEach(({item:doc,depth,hasChildren})=>{h+=`<div class="doc-ol-row ${curDoc&&curDoc.id===doc.id?'active-doc':''}" style="border-left-color:${itemTagColor(doc)};--day-indent:${depth*12}px" ${dragAttrs('doc',doc.id)} onclick="openDayItem('doc','${doc.id}')" title="单击编辑；拖到另一条笔记上可调整层级">${dayRowCheckbox('doc',doc.id)}${dayFoldButton('doc',doc,hasChildren)}${doc.pinned?'<span class="day-pin">📌</span>':''}${doc.watching?'<span class="day-watch" title="持续关注">♥️</span>':''}${dayTagText(doc)}<span class="dor-title">${esc(doc.title||'无标题')}</span>${dayRowMenu('doc',doc.id,doc,hasChildren)}</div>`;});
+    dayHierarchyRows(notes).forEach(({item:doc,depth,hasChildren})=>{h+=`<div class="doc-ol-row ${curDoc&&curDoc.id===doc.id?'active-doc':''}" style="--day-indent:${depth*12}px" ${dragAttrs('doc',doc.id)} onclick="openDayItem('doc','${doc.id}')" title="单击编辑；拖到另一条笔记上可调整层级">${dayRowCheckbox('doc',doc.id)}${dayFoldButton('doc',doc,hasChildren)}${doc.pinned?'<span class="day-pin">📌</span>':''}${doc.watching?'<span class="day-watch" title="持续关注">♥️</span>':''}${dayTagText(doc)}<span class="dor-title">${esc(doc.title||'无标题')}</span>${dayRowMenu('doc',doc.id,doc,hasChildren)}</div>`;});
   }
   if(todos.length)h+=group('todo','待办事项',todos.length);
-  if(todos.length&&!dayOutlineGroupCollapsed.todo)dayHierarchyRows(todos).forEach(({item:td,depth,hasChildren})=>{h+=`<div class="todo-ol-row ${curTodo&&curTodo.id===td.id?'active-doc':''}" style="border-left-color:${itemTagColor(td)};--day-indent:${depth*12}px" ${dragAttrs('todo',td.id)} onclick="openDayItem('todo','${td.id}')" title="单击编辑；拖到另一条待办事项上可调整层级">${dayRowCheckbox('todo',td.id)}${dayFoldButton('todo',td,hasChildren)}<button class="day-todo-state ${td.checked?'done':''}" onclick="event.stopPropagation();toggleTodo('${td.id}')" title="${td.checked?'标记为未完成':'标记为已完成'}">${td.checked?'✓':'□'}</button>${td.pinned?'<span class="day-pin">📌</span>':''}${dayTagText(td)}<span class="todo-ttl ${priorityTitleClass(td)}">${esc(td.title||'无标题')}</span>${dayRowMenu('todo',td.id,td,hasChildren)}</div>`;});
+  if(todos.length&&!dayOutlineGroupCollapsed.todo)dayHierarchyRows(todos).forEach(({item:td,depth,hasChildren})=>{h+=`<div class="todo-ol-row ${curTodo&&curTodo.id===td.id?'active-doc':''}" style="--day-indent:${depth*12}px" ${dragAttrs('todo',td.id)} onclick="openDayItem('todo','${td.id}')" title="单击编辑；拖到另一条待办事项上可调整层级">${dayRowCheckbox('todo',td.id)}${dayFoldButton('todo',td,hasChildren)}<button class="day-todo-state ${td.checked?'done':''}" onclick="event.stopPropagation();toggleTodo('${td.id}')" title="${td.checked?'标记为未完成':'标记为已完成'}">${td.checked?'✓':'□'}</button>${td.pinned?'<span class="day-pin">📌</span>':''}${dayTagText(td)}<span class="todo-ttl ${priorityTitleClass(td)}">${esc(td.title||'无标题')}</span>${dayRowMenu('todo',td.id,td,hasChildren)}</div>`;});
   if(noteNotebookSummaries.length)h+=group('notebook','笔记本',noteNotebookSummaries.length);
   if(noteNotebookSummaries.length&&!dayOutlineGroupCollapsed.notebook){
     noteNotebookSummaries.forEach(({book,count})=>{
@@ -14067,7 +14098,6 @@ function renderMid(){
       </select>
       <button class="rt-btn rt-icon-check" onmousedown="event.preventDefault()" onclick="insertRichChecklist()" title="待办清单">☑</button>
       <button class="rt-btn rt-link-btn" onmousedown="event.preventDefault()" onclick="insertOrEditRichLink()" title="插入链接 / 自动识别链接">🔗</button>
-      <button class="rt-btn rt-link-btn" onmousedown="event.preventDefault()" onclick="unlinkRichSelection()" title="取消链接">⌫</button>
       <button class="rt-btn" id="rt-painter" onmousedown="event.preventDefault()" onclick="toggleFormatPainter()" title="格式刷：先选中样式，再框选目标文字"><span class="format-painter-icon" aria-hidden="true"><i></i></span></button>
       <select class="rt-fz rt-symbol" onchange="insertRichSymbol(this.value);this.value=''" title="插入符号">
         <option value="">符号</option><option value="diameter">⌀ 直径</option><option value="checkbox">☐ 复选框</option><option value="radio">○ 单选圈</option><option value="quote">❝ 引用</option><option value="hr">― 分割线</option>
@@ -14077,7 +14107,7 @@ function renderMid(){
         <div class="rt-emoji-grid">${systemEmojiButtons()}</div>
       </div>
       <div class="rt-div"></div>
-      <button class="rt-btn" onmousedown="event.preventDefault()" title="插入表格" onclick="openTblDialog(this)">⊞ 表格</button>
+      <button class="rt-btn rt-table-btn" onmousedown="event.preventDefault()" title="插入表格" onclick="openTblDialog(this)"><span class="office-table-icon" aria-hidden="true"><i></i></span>表格</button>
       <button class="rt-btn rt-attach-btn" onmousedown="event.preventDefault()" title="插入文件/图片附件" onclick="openInsertMenu(this)"><span class="native-paperclip-icon" aria-hidden="true">📎</span>附件</button>
       <div class="rt-div"></div>
       <button class="rt-btn rt-md-btn" onmousedown="event.preventDefault()" id="rt-md" onclick="toggleMdMode()" title="Markdown 模式">MD</button>
@@ -14090,7 +14120,7 @@ function renderMid(){
         </div>
       </div>
       <div class="rt-highlight-menu" id="rt-highlight-menu">
-        <button class="rt-btn rt-highlight-trigger" onmousedown="event.preventDefault();rememberRichSelection()" onclick="toggleHighlightPalette()" title="文本突出显示颜色"><span class="office-highlight-icon" aria-hidden="true"><b>A</b><i></i></span></button>
+        <button class="rt-btn rt-highlight-trigger" onmousedown="event.preventDefault();rememberRichSelection()" onclick="toggleHighlightPalette()" title="高亮" aria-label="高亮"><span class="office-highlight-icon" aria-hidden="true"><b>A</b><i></i></span></button>
         <div class="rt-highlight-grid">
           ${highlightSwatches().map(c=>`<button class="sw" style="background:${c.hex}" title="${c.name}" onmousedown="event.preventDefault();applyHighlight('${c.hex}')"></button>`).join('')}
           <button class="sw rt-no-highlight" title="取消高亮" onmousedown="event.preventDefault();applyHighlight('transparent')">×</button>
@@ -14129,6 +14159,7 @@ function renderTodoMid(col){
       <div class="mm-it">分区 <select class="mm-sel" id="mt-todo-section"></select></div>
       <div class="mm-it">优先级 <select class="mm-sel" id="mt-todo-pri"><option value="low" ${view.priority==='low'?'selected':''}>低</option><option value="normal" ${view.priority==='normal'?'selected':''}>普通</option><option value="important" ${view.priority==='important'?'selected':''}>重要</option><option value="urgent" ${view.priority==='urgent'?'selected':''}>紧急</option></select></div>
       ${view.dueLocal?`<div class="mm-it mm-due">截止 <input type="datetime-local" class="mm-inp" id="mt-todo-due" value="${view.dueLocal}"><button class="meta-mini-btn" type="button" onclick="clearTodoDueEditor()">×</button></div>`:`<button class="meta-action-btn" type="button" onclick="enableTodoDueEditor()">＋ 设截止时间</button>`}
+      <div class="mm-it">重复 <select class="mm-sel" id="mt-todo-repeat"><option value="none" ${(td.repeatRule||'none')==='none'?'selected':''}>不重复</option><option value="daily" ${td.repeatRule==='daily'?'selected':''}>每天</option><option value="weekly" ${td.repeatRule==='weekly'?'selected':''}>每周</option><option value="monthly" ${td.repeatRule==='monthly'?'selected':''}>每月</option></select></div>
       ${view.reminderEnabled?`<div class="mm-it mm-rem">提前 <input type="number" class="mm-inp rem-value" id="mt-todo-rem" min="0" step="1" value="${reminder.value}" placeholder="0" title="提前提醒时间"><select class="mm-sel rem-unit" id="mt-todo-rem-unit" title="提醒单位">${reminderUnitOptions(reminder.unit)}</select><button class="meta-mini-btn" type="button" onclick="clearTodoReminderEditor()">×</button></div>`:`<button class="meta-action-btn" type="button" onclick="enableTodoReminderEditor()">＋ 添加提醒</button>`}
       ${locationMetaHtml('mt-todo',td.location,'todo')}
       <div class="mm-it wt-meta">心血计时 ${renderWorkTimerEditorActions(td,'todo')}</div>
@@ -14663,6 +14694,8 @@ function toggleCurrentDocReminder(checked){
   if(input)input.disabled=!checked;
   const unit=document.getElementById('mt-rem-unit');
   if(unit)unit.disabled=!checked;
+  const due=document.getElementById('mt-due');
+  if(checked&&due&&!due.value)due.value=defaultDateTimeLocal();
   if(checked&&input)setTimeout(()=>input.focus(),0);
   scheduleCurrentEditorSave();
 }
@@ -14709,6 +14742,7 @@ function flushPendingEditorSave(){
   window.MeNoteRuntime?.integrations.autosave.flushAll();
 }
 function flushEditorBeforeSwitch(nextId,switchFn){
+  if(document.activeElement&&typeof document.activeElement.blur==='function')document.activeElement.blur();
   const currentId=curDoc?.id||(curTodo?`todo:${curTodo.id}`:'');
   const coordinator=window.MeNoteRuntime?.integrations.editorAutosave;
   const saveCurrent=()=>{
@@ -14720,7 +14754,7 @@ function flushEditorBeforeSwitch(nextId,switchFn){
   return typeof switchFn==='function'?switchFn():undefined;
 }
 function bindTodoEditorAutoSave(){
-  ['mt-todo-tag','mt-todo-notebook','mt-todo-section','mt-todo-pri','mt-todo-due','mt-todo-rem','mt-todo-rem-unit','mt-todo-checked','mt-todo-loc-name'].forEach(id=>{
+  ['mt-todo-tag','mt-todo-notebook','mt-todo-section','mt-todo-pri','mt-todo-due','mt-todo-repeat','mt-todo-rem','mt-todo-rem-unit','mt-todo-checked','mt-todo-loc-name'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el||el._menoteAutosaveBound)return;
     el._menoteAutosaveBound=true;
@@ -14793,6 +14827,7 @@ function saveMidTodo({silent=false,render=true}={}){
   curTodo.title=document.getElementById('mt-todo-title')?.value.trim()||'无标题待办事项';
   curTodo.priority=document.getElementById('mt-todo-pri')?.value||'normal';
   const dv=document.getElementById('mt-todo-due')?.value;curTodo.due=dv?new Date(dv).toISOString():'';
+  curTodo.repeatRule=document.getElementById('mt-todo-repeat')?.value||curTodo.repeatRule||'none';
   curTodo.reminderLead=reminderLeadMinutes(document.getElementById('mt-todo-rem')?.value,document.getElementById('mt-todo-rem-unit')?.value);
   curTodo.reminderEnabled=curTodo.reminderEnabled===true&&!!curTodo.due;
   const tv=document.getElementById('mt-todo-tag')?.value;curTodo.tags=tv?[tv]:[];
@@ -15048,7 +15083,7 @@ function timelineFilterHtml(state){
   const filters=window.MeNoteRuntime.integrations.timelineFilters;
   const selected=new Set(filters.list());
   const tags=S.tags.map(tag=>`<button class="rfc tl-tag-choice ${selected.has(tag.n)?'act':''}" style="--tag-color:${tag.c};border-color:${tag.c};color:${tag.c};background:${tag.c}${selected.has(tag.n)?'33':'16'}" onclick="toggleTimelineTag(decodeURIComponent('${encodeURIComponent(tag.n)}'))">${esc(tag.n)}</button>`).join('');
-  return `<div class="tl-range ${timelineRangeCollapsed?'collapsed':''}"><button class="tl-range-toggle" onclick="toggleTimelineRangePanel()" aria-expanded="${timelineRangeCollapsed?'false':'true'}"><span>筛选范围 · ${range.custom?'自定义区间':'近 7 天'}</span><span>${timelineRangeCollapsed?'展开':'收起'}</span></button><div class="tl-range-content"><div class="tl-range-row"><input id="tl-from" type="date" value="${draft.from}" aria-label="时间轴开始日期"><span>至</span><input id="tl-to" type="date" value="${draft.to}" aria-label="时间轴结束日期"></div><div class="tl-range-row"><span class="tl-range-summary">${range.from} 至 ${range.to}</span><button onclick="applyTimelineRange()">应用</button><button onclick="clearTimelineRange()">近7天</button></div><div class="tl-tag-filter"><span>标签</span>${tags||'<small>暂无标签</small>'}${selected.size?'<button class="rfc" onclick="clearTimelineTags()">清除</button>':''}</div></div></div>`;
+  return `<div class="tl-range ${timelineRangeCollapsed?'collapsed':''}"><button class="tl-range-toggle" onclick="toggleTimelineRangePanel()" aria-expanded="${timelineRangeCollapsed?'false':'true'}"><span>筛选范围 · ${range.custom?'自定义区间':'近 7 天'}</span><span>${timelineRangeCollapsed?'展开':'收起'}</span></button><div class="tl-range-content"><div class="tl-range-row"><input id="tl-from" type="date" value="${draft.from}" aria-label="时间轴开始日期"><span>至</span><input id="tl-to" type="date" value="${draft.to}" aria-label="时间轴结束日期"></div><div class="tl-range-row"><span class="tl-range-summary">${range.from} 至 ${range.to}</span><button onclick="applyTimelineRange()">应用</button><button onclick="applyTimelinePreset('week')">本周</button><button onclick="applyTimelinePreset('month')">本月</button><button onclick="clearTimelineRange()">近7天</button></div><div class="tl-tag-filter"><span>标签</span>${tags||'<small>暂无标签</small>'}${selected.size?'<button class="rfc" onclick="clearTimelineTags()">清除</button>':''}</div></div></div>`;
 }
 function toggleTimelineRangePanel(){timelineRangeCollapsed=!timelineRangeCollapsed;renderRight();}
 function applyTimelineRange(){
@@ -15056,6 +15091,21 @@ function applyTimelineRange(){
   window.MeNoteRuntime.integrations.timelineRanges.setRange(from,to);renderRight();
 }
 function clearTimelineRange(){window.MeNoteRuntime.integrations.timelineRanges.clear();renderRight();}
+function applyTimelinePreset(preset){
+  const ranges=window.MeNoteRuntime.integrations.timelineRanges;
+  const now=new Date();
+  let start,end;
+  if(preset==='month'){
+    start=new Date(now.getFullYear(),now.getMonth(),1);
+    end=new Date(now.getFullYear(),now.getMonth()+1,0);
+  }else{
+    const day=now.getDay()||7;
+    start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day+1);
+    end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
+  }
+  ranges.setRange(ranges.dateString(start),ranges.dateString(end));
+  renderRight();
+}
 function toggleTimelineTag(tag){window.MeNoteRuntime.integrations.timelineFilters.toggle(tag);renderRight();}
 function clearTimelineTags(){window.MeNoteRuntime.integrations.timelineFilters.clear();renderRight();}
 function refreshDynamicTimeline(){if(window.MeNoteRuntime.integrations.timelineRanges.refreshIfDayChanged(new Date())&&rTab==='timeline')renderRight();}
@@ -15066,7 +15116,7 @@ function renderAllDocs(el){
   if(docsSelectedNotebook!=='all')docs=docs.filter(d=>validNotebookAssignment(d.notebookId,d.sectionId).notebookId===docsSelectedNotebook);
   docs.sort((a,b)=>Date.parse(b.createdAt||b.updatedAt||0)-Date.parse(a.createdAt||a.updatedAt||0));
   const itemHtml=d=>{const tag=d.tags&&d.tags[0];const loc=d.location?`<span class="tl-loc">📍 ${esc(locationLabel(d.location))}</span>`:'';return `<div class="tl-item side-list-row" onclick="openDocIn('${d.id}')" title="单击编辑">
-    <div class="rail-dot"><span class="o"></span></div><div class="body"><div class="tt">${d.watching&&d.type==='note'?'📌 ':''}${esc(d.title||'无标题')}</div>
+    <div class="body"><div class="tt">${d.watching&&d.type==='note'?'📌 ':''}${esc(d.title||'无标题')}</div>
     <div class="meta">${sideTypeHtml(d.type)}<span class="dt">${d.date}</span>${sideTagHtml(tag)}${loc}<span class="list-actions">
       <button class="list-icon" onclick="event.stopPropagation();showWorkTimerResult('doc','${d.id}')" title="心血计时">⌛</button>
       ${d.type==='note'?notebookListMoveHtml(d.id):''}
@@ -15143,9 +15193,10 @@ function renderDue(el){
     const ov=it.due<now;
     const open=it.kind==='todo'?`openTodoIn('${it.id}')`:`openDocIn('${it.id}')`;
     const del=it.kind==='todo'?`deleteTodo('${it.id}')`:`moveDocToTrash('${it.id}')`;
+    const done=it.kind==='todo'?`toggleTodo('${it.id}')`:`toggleDocChecked('${it.id}')`;
     const typeTxt=it.type==='memo'?'日程':it.type==='note'?'笔记':'待办事项';
     const loc=it.loc?`<span>📍 ${esc(locationLabel(it.loc))}</span>`:'';
-    return `<div class="rdoc" onclick="${open}" title="单击编辑"><div class="rdoc-title">${ov?'⚠️ ':''}${esc(it.title)}</div><div class="rdoc-meta"><span>${typeTxt}</span><span>${it.date}</span><span style="color:${ov?'var(--red)':'var(--blue)'}">${it.due.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span>${loc}<button class="oab icon" onclick="event.stopPropagation();${del}" title="移至回收站" style="margin-left:auto;color:var(--red);border-color:rgba(123,29,29,.2)">🗑️</button></div></div>`;
+    return `<div class="rdoc due-row" onclick="${open}" title="单击编辑"><button class="due-check" onclick="event.stopPropagation();${done}" title="标记完成">□</button><div class="due-body"><div class="rdoc-title">${ov?'⚠️ ':''}${esc(it.title)}</div><div class="rdoc-meta"><span>${typeTxt}</span><span>${it.date}</span><span style="color:${ov?'var(--red)':'var(--blue)'}">${it.due.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span>${loc}<button class="oab icon" onclick="event.stopPropagation();${del}" title="移至回收站" style="margin-left:auto;color:var(--red);border-color:rgba(123,29,29,.2)">🗑️</button></div></div></div>`;
   }).join('');
 }
 function trashRows(){
@@ -15182,7 +15233,7 @@ function renderTrash(el){
     const restore=it.kind==='todo'?`restoreTodo('${it.id}')`:`restoreDoc('${it.id}')`;
     const del=it.kind==='todo'?`deleteTodoForever('${it.id}')`:`deleteDocForever('${it.id}')`;
     const key=trashKey(it.kind,it.id);
-    return `<div class="tl-item side-list-row utility-row" ${trashMultiMode?`onclick="toggleTrashSelection('${it.kind}','${it.id}')"`:''}>${trashMultiMode?`<input type="checkbox" ${trashSelected.has(key)?'checked':''} onclick="event.stopPropagation();toggleTrashSelection('${it.kind}','${it.id}')">`:''}<div class="rail-dot"><span class="o"></span></div><div class="body"><div class="tt">${esc(it.title)}</div><div class="meta"><span class="ty ty-${it.type}">${typeTxt}</span><span class="dt">${it.date||''}</span>${trashMultiMode?'':`<span class="list-actions"><button class="oab" onclick="event.stopPropagation();${restore}">恢复</button><button class="oab danger" onclick="event.stopPropagation();${del}">彻底删除</button></span>`}</div></div></div>`;
+    return `<div class="tl-item side-list-row utility-row" ${trashMultiMode?`onclick="toggleTrashSelection('${it.kind}','${it.id}')"`:''}>${trashMultiMode?`<input type="checkbox" ${trashSelected.has(key)?'checked':''} onclick="event.stopPropagation();toggleTrashSelection('${it.kind}','${it.id}')">`:''}<div class="body"><div class="tt">${esc(it.title)}</div><div class="meta"><span class="ty ty-${it.type}">${typeTxt}</span><span class="dt">${it.date||''}</span>${trashMultiMode?'':`<span class="list-actions"><button class="oab" onclick="event.stopPropagation();${restore}">恢复</button><button class="oab danger" onclick="event.stopPropagation();${del}">彻底删除</button></span>`}</div></div></div>`;
   }).join('');
 }
 function archiveRows(){
@@ -15209,7 +15260,7 @@ function renderArchive(el){
   const toolbar=`<div class="utility-toolbar"><span>归档 · ${docs.length}</span><button onclick="toggleArchiveMulti()">${archiveMultiMode?'取消多选':'多选'}</button><button onclick="selectAllArchive()">全选</button></div>${archiveMultiMode?`<div class="utility-multi-actions"><span>已选 ${archiveSelected.size} 项</span><button onclick="restoreSelectedArchive()">恢复</button><button class="danger" onclick="trashSelectedArchive()">移至回收站</button></div>`:''}`;
   el.innerHTML=toolbar+docs.map(d=>{
     const typeTxt=d.type==='memo'?'日程':'笔记';
-    return `<div class="tl-item side-list-row utility-row" onclick="${archiveMultiMode?`toggleArchiveSelection('${d.id}')`:`openArchivedDoc('${d.id}')`}" title="${archiveMultiMode?'选择记录':'单击查看'}">${archiveMultiMode?`<input type="checkbox" ${archiveSelected.has(d.id)?'checked':''} onclick="event.stopPropagation();toggleArchiveSelection('${d.id}')">`:''}<div class="rail-dot"><span class="o"></span></div><div class="body"><div class="tt">${esc(d.title||'无标题')}</div><div class="meta"><span class="ty ty-${d.type}">${typeTxt}</span><span class="dt">${d.date||''}</span>${archiveMultiMode?'':`<span class="list-actions"><button class="oab" onclick="event.stopPropagation();restoreDocFromArchive('${d.id}')">恢复</button><button class="oab danger" onclick="event.stopPropagation();moveDocToTrash('${d.id}')">移至回收站</button></span>`}</div></div></div>`;
+    return `<div class="tl-item side-list-row utility-row" onclick="${archiveMultiMode?`toggleArchiveSelection('${d.id}')`:`openArchivedDoc('${d.id}')`}" title="${archiveMultiMode?'选择记录':'单击查看'}">${archiveMultiMode?`<input type="checkbox" ${archiveSelected.has(d.id)?'checked':''} onclick="event.stopPropagation();toggleArchiveSelection('${d.id}')">`:''}<div class="body"><div class="tt">${esc(d.title||'无标题')}</div><div class="meta"><span class="ty ty-${d.type}">${typeTxt}</span><span class="dt">${d.date||''}</span>${archiveMultiMode?'':`<span class="list-actions"><button class="oab" onclick="event.stopPropagation();restoreDocFromArchive('${d.id}')">恢复</button><button class="oab danger" onclick="event.stopPropagation();moveDocToTrash('${d.id}')">移至回收站</button></span>`}</div></div></div>`;
   }).join('');
 }
 function renderTemplates(el){
@@ -15252,12 +15303,20 @@ function rememberNoteDefaults(doc){
   S.settings.lastNoteDefaults={...assignment,tag:String(doc.tags?.[0]||S.settings.lastNoteDefaults?.tag||'工作')};
 }
 function mkDoc(type){
-  const title=type==='memo'?'新建日程':type==='note'?'新建笔记':'新建待办事项',due=defaultDocTimeIso();
+  const title=type==='memo'?'新建日程':type==='note'?'新建笔记':'新建待办事项',defaultDue=defaultDocTimeIso(),due=type==='memo'?defaultDue:'';
   const noteDefaults=type==='note'?noteCreationDefaults():{notebookId:DEFAULT_NOTEBOOK_ID,sectionId:DEFAULT_SECTION_ID,tag:'工作'};
   return window.MeNoteRuntime.integrations.recordDefaults.createDocument({id:uid('d'),title,type,date:selD,status:'open',deleted:false,archived:false,watching:false,watchPinned:false,watchCategory:'长期项目',watchHeat:3,notebookId:noteDefaults.notebookId,sectionId:noteDefaults.sectionId,priority:'normal',startAt:type==='memo'?due:'',endAt:type==='memo'?due:'',due,repeatRule:'none',reminderLead:0,reminderEnabled:false,location:null,nodes:type==='memo'?[mkNode('')]:[],content:'',attachments:[],tags:type==='note'&&noteDefaults.tag?[noteDefaults.tag]:undefined,v:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
 }
 function mkNode(text){return{id:uid('n'),text,children:[],collapsed:false,checked:false,due:'',reminderLead:0,tags:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};}
-function newDoc(type){const doc=mkDoc(type);flushEditorBeforeSwitch(doc.id,()=>{S.docs.push(doc);if(doc.type==='note')rememberNoteDefaults(doc);saveS();curDoc=doc;curTodo=null;renderCal();renderDayOutline();renderMid();renderRight();});}
+function selectNewDocTitle(){
+  setTimeout(()=>{
+    const title=document.getElementById('mt-title');
+    if(!title)return;
+    title.focus();
+    title.select();
+  },0);
+}
+function newDoc(type){const doc=mkDoc(type);flushEditorBeforeSwitch(doc.id,()=>{S.docs.push(doc);if(doc.type==='note')rememberNoteDefaults(doc);saveS();curDoc=doc;curTodo=null;renderCal();renderDayOutline();renderMid();renderRight();selectNewDocTitle();});}
 function toggleDocChecked(id){const doc=S.docs.find(d=>d.id===id&&!isDocTrash(d));if(!doc)return;doc.checked=!doc.checked;doc.updatedAt=new Date().toISOString();saveS();renderCal();renderDayOutline();renderRight();if(curDoc&&curDoc.id===id)renderMid();}
 function getDailyReviewDoc(date){
   let doc=S.docs.find(d=>!isDocTrash(d)&&!isDocArchived(d)&&d.type==='memo'&&d.date===date&&/^每日复盘/.test(d.title||''));
@@ -15332,11 +15391,12 @@ function rememberTaskDefaults(td){
 function refreshTodoModalSectionSel(selectedId=DEFAULT_SECTION_ID){const bookId=document.getElementById('td-notebook')?.value||DEFAULT_NOTEBOOK_ID,select=document.getElementById('td-section');if(!select)return;select.innerHTML=notebookUiSections(bookId).map(section=>`<option value="${section.id}" ${section.id===selectedId?'selected':''}>${esc(section.name)}</option>`).join('');}
 function fillTodoModalAssignment(td={}){const book=document.getElementById('td-notebook');if(!book)return;const assignment=validNotebookAssignment(td.notebookId,td.sectionId);book.innerHTML=notebookAssignmentOptions(assignment.notebookId);book.value=assignment.notebookId;refreshTodoModalSectionSel(assignment.sectionId);}
 function fillTodoModalReminder(td={}){
-  const unit=document.getElementById('td-rem-unit'),rem=document.getElementById('td-rem'),enabled=document.getElementById('td-rem-enabled'),due=document.getElementById('td-due');
+  const unit=document.getElementById('td-rem-unit'),rem=document.getElementById('td-rem'),enabled=document.getElementById('td-rem-enabled'),due=document.getElementById('td-due'),repeat=document.getElementById('td-repeat');
   const parts=reminderLeadParts(td.reminderLead||10);
   if(unit)unit.innerHTML=reminderUnitOptions(parts.unit);
   if(rem)rem.value=parts.value||10;
   if(due)due.value=localDateTimeValue(td.due);
+  if(repeat)repeat.value=td.repeatRule||'none';
   if(enabled)enabled.checked=td.reminderEnabled===true;
   toggleTodoModalReminder(td.reminderEnabled===true);
 }
@@ -15378,7 +15438,7 @@ function rollOverOverdueTodos(now=new Date()){
 }
 function newTodo(){tdId=null;const title=document.getElementById('td-title'),defaults=taskCreationDefaults();title.value='';fillTagSel('td-tag',defaults.tag);fillTodoModalAssignment(defaults);fillTodoModalReminder(defaultTodoReminderDraft());const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
 function openTdEdit(id){const td=S.todos.find(t=>t.id===id&&!isTodoTrash(t));if(!td)return;tdId=id;const title=document.getElementById('td-title');title.value=td.title;fillTagSel('td-tag',td.tags&&td.tags[0]);fillTodoModalAssignment(td);fillTodoModalReminder(td);const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
-function saveTodo(){const t=document.getElementById('td-title').value.trim();if(!t){notify('请输入标题');return;}const tv=document.getElementById('td-tag').value,notebookId=document.getElementById('td-notebook').value||DEFAULT_NOTEBOOK_ID,sectionId=document.getElementById('td-section').value||DEFAULT_SECTION_ID,dueValue=document.getElementById('td-due')?.value||'',remEnabled=!!document.getElementById('td-rem-enabled')?.checked;const due=dueValue?new Date(dueValue).toISOString():'',reminderLead=remEnabled?reminderLeadMinutes(document.getElementById('td-rem')?.value,document.getElementById('td-rem-unit')?.value):0;let td=null;if(tdId){td=S.todos.find(x=>x.id===tdId);if(td){td.title=t;td.tags=tv?[tv]:[];td.notebookId=notebookId;td.sectionId=sectionId;td.due=due;td.reminderLead=reminderLead;td.reminderEnabled=remEnabled&&!!due;td.status='open';td.deleted=false;td.updatedAt=new Date().toISOString();}}else{td=window.MeNoteRuntime.integrations.recordDefaults.createTodo({id:uid('t'),title:t,date:selD,due,reminderLead,reminderEnabled:remEnabled&&!!due,priority:'normal',tags:tv?[tv]:[],notebookId,sectionId,location:null,checked:false,status:'open',deleted:false,sourceDocId:'',sourceNodeId:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});S.todos.push(td);}if(td){rememberTaskDefaults(td);syncTodoToDailyReview(td);}saveS();closeTodo();renderCal();renderDayOutline();renderRight();renderReminderCenter();notify('待办事项已保存');}
+function saveTodo(){const t=document.getElementById('td-title').value.trim();if(!t){notify('请输入标题');return;}const tv=document.getElementById('td-tag').value,notebookId=document.getElementById('td-notebook').value||DEFAULT_NOTEBOOK_ID,sectionId=document.getElementById('td-section').value||DEFAULT_SECTION_ID,dueValue=document.getElementById('td-due')?.value||'',remEnabled=!!document.getElementById('td-rem-enabled')?.checked,repeatRule=document.getElementById('td-repeat')?.value||'none';const due=dueValue?new Date(dueValue).toISOString():'',reminderLead=remEnabled?reminderLeadMinutes(document.getElementById('td-rem')?.value,document.getElementById('td-rem-unit')?.value):0;let td=null;if(tdId){td=S.todos.find(x=>x.id===tdId);if(td){td.title=t;td.tags=tv?[tv]:[];td.notebookId=notebookId;td.sectionId=sectionId;td.due=due;td.repeatRule=repeatRule;td.reminderLead=reminderLead;td.reminderEnabled=remEnabled&&!!due;td.status='open';td.deleted=false;td.updatedAt=new Date().toISOString();}}else{td=window.MeNoteRuntime.integrations.recordDefaults.createTodo({id:uid('t'),title:t,date:selD,due,repeatRule,reminderLead,reminderEnabled:remEnabled&&!!due,priority:'normal',tags:tv?[tv]:[],notebookId,sectionId,location:null,checked:false,status:'open',deleted:false,sourceDocId:'',sourceNodeId:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});S.todos.push(td);}if(td){rememberTaskDefaults(td);syncTodoToDailyReview(td);}saveS();closeTodo();renderCal();renderDayOutline();renderRight();renderReminderCenter();notify('待办事项已保存');}
 function closeTodo(){document.getElementById('todo-ov').classList.remove('open');tdId=null;}
 function toggleTodo(id){const td=S.todos.find(t=>t.id===id);if(td){td.checked=!td.checked;td.updatedAt=new Date().toISOString();syncTodoToDailyReview(td);saveS();renderDayOutline();renderCal();renderRight();if(curTodo&&curTodo.id===id)renderMid();}}
 function deleteTodo(id){const td=S.todos.find(t=>t.id===id);if(!td)return;td.status='trash';td.deleted=true;td.updatedAt=new Date().toISOString();removeTodoFromDailyReview(id);if(curTodo&&curTodo.id===id)curTodo=null;saveS();renderDayOutline();renderCal();renderRight();renderMid();notify('已移至回收站');}
@@ -15674,11 +15734,11 @@ function reminderTypeText(item){
   return item.type==='memo'?'日程':'笔记';
 }
 function daysInMonth(year,month){return new Date(year,month+1,0).getDate();}
-function memoRepeatDueISO(doc,nowMs){
-  const rule=String(doc.repeatRule||'none');
-  if(rule==='none'||!doc.due)return doc.due;
-  const base=new Date(doc.due);
-  if(!Number.isFinite(base.getTime()))return doc.due;
+function repeatDueISO(record,nowMs){
+  const rule=String(record.repeatRule||'none');
+  if(rule==='none'||!record.due)return record.due;
+  const base=new Date(record.due);
+  if(!Number.isFinite(base.getTime()))return record.due;
   const nowDate=new Date(nowMs);
   let due=null;
   if(rule==='daily'){
@@ -15690,7 +15750,7 @@ function memoRepeatDueISO(doc,nowMs){
     const day=Math.min(base.getDate(),daysInMonth(nowDate.getFullYear(),nowDate.getMonth()));
     due=new Date(nowDate.getFullYear(),nowDate.getMonth(),day,base.getHours(),base.getMinutes(),0,0);
   }
-  if(!due||!Number.isFinite(due.getTime())||due.getTime()<base.getTime())return doc.due;
+  if(!due||!Number.isFinite(due.getTime())||due.getTime()<base.getTime())return record.due;
   return due.toISOString();
 }
 function collectReminderItems(){
@@ -15698,7 +15758,7 @@ function collectReminderItems(){
   const now=Date.now();
   const items=[];
   S.docs.filter(d=>!isDocTrash(d)&&!isDocArchived(d)&&!isSyncConflictPending(d)&&d.due&&d.reminderEnabled===true).forEach(d=>{
-    const dueISO=d.type==='memo'?memoRepeatDueISO(d,now):d.due;
+    const dueISO=d.type==='memo'?repeatDueISO(d,now):d.due;
     const dueTime=Date.parse(dueISO);
     if(!Number.isFinite(dueTime))return;
     const lead=(Number(d.reminderLead)||0)*60000;
@@ -15709,14 +15769,15 @@ function collectReminderItems(){
     items.push({kind:'doc',id:d.id,type:d.type,title:d.title||'无标题',dueISO,dueTime,lead,status:now>dueTime?'overdue':'soon',key});
   });
   S.todos.filter(t=>!isTodoTrash(t)&&!isSyncConflictPending(t)&&!t.checked&&t.due&&t.reminderEnabled===true).forEach(t=>{
-    const dueTime=Date.parse(t.due);
+    const dueISO=repeatDueISO(t,now);
+    const dueTime=Date.parse(dueISO);
     if(!Number.isFinite(dueTime))return;
     const lead=(Number(t.reminderLead)||0)*60000;
-    const key=`todo:${t.id}:${t.due}`;
+    const key=`todo:${t.id}:${dueISO}`;
     if(S.settings.reminderDismissed[key])return;
     if(S.settings.reminderSnoozed[key]&&Date.parse(S.settings.reminderSnoozed[key])>now)return;
     if(now<dueTime-lead)return;
-    items.push({kind:'todo',id:t.id,type:'todo',title:t.title||'无标题待办事项',dueISO:t.due,dueTime,lead,status:now>dueTime?'overdue':'soon',key});
+    items.push({kind:'todo',id:t.id,type:'todo',title:t.title||'无标题待办事项',dueISO,dueTime,lead,status:now>dueTime?'overdue':'soon',key});
   });
   items.sort((a,b)=>{
     if(a.status!==b.status)return a.status==='overdue'?-1:1;
@@ -16274,6 +16335,9 @@ function attachmentRecord(file,{dataUrl='',backupMode='embedded'}={}){
   const isImg=String(file.type||'').startsWith('image/');
   return{id:uid('att'),name:file.name,type:isImg?'image':'file',mime:file.type,size:file.size,dataUrl,backupMode,backupSkipped:backupMode==='metadata-only',createdAt:new Date().toISOString()};
 }
+function externalAttachmentRecord(name,url){
+  return{id:uid('att'),name:name||url,type:'file',mime:'text/uri-list',size:0,dataUrl:'',url,backupMode:'external-link',backupSkipped:true,createdAt:new Date().toISOString()};
+}
 function readAttachmentForBackup(file,callback){
   const isImage=String(file?.type||'').startsWith('image/');
   const limit=attachmentBackupLimitBytes();
@@ -16296,14 +16360,25 @@ function attachmentInlineHtml(att){
   const name=esc(att.name);
   if(att.type==='image'&&att.dataUrl)return `<img src="${att.dataUrl}" class="inline-img" alt="${name}" style="width:100%;max-width:100%"><p><br></p>`;
   if(att.dataUrl)return `<p><a href="#" class="inline-file" onclick="event.preventDefault();downloadAtt('${att.id}')">📎 ${name}</a></p>`;
+  if(att.url)return `<p><a href="${esc(att.url)}" class="inline-file external-only" target="_blank" rel="noopener">📎 ${name}</a></p>`;
   return `<p><span class="inline-file external-only">📎 ${name}（超过 ${attachmentBackupLimitLabel()}，仅记录名称，未备份）</span></p>`;
 }
 function stripLargeEmbeddedDataUrls(html=''){
   const limit=attachmentBackupLimitBytes();
   return String(html||'').replace(/\s(src|href)="(data:[^"]+)"/g,(full,attr,dataUrl)=>attr==='src'||limit===Infinity||dataUrlBytes(dataUrl)<=limit?full:` ${attr}="" data-backup-skipped="true"`);
 }
+function stripAllEmbeddedDataUrls(html=''){
+  return String(html||'').replace(/\s(src|href)="data:[^"]+"/g,' data-backup-skipped="true"');
+}
+function attachmentForCloud(att={}){
+  const {dataUrl,...meta}=att||{};
+  return{...meta,dataUrl:'',backupMode:att.url?'external-link':'metadata-only',backupSkipped:true};
+}
 function documentForBackup(doc={}){
   return{...doc,content:stripLargeEmbeddedDataUrls(doc.content),attachments:(doc.attachments||[]).map(att=>attachmentTooLarge(att)?{...att,dataUrl:'',backupMode:'metadata-only',backupSkipped:true}:{...att})};
+}
+function documentForCloudBackup(doc={}){
+  return{...doc,content:stripAllEmbeddedDataUrls(doc.content),attachments:(doc.attachments||[]).map(attachmentForCloud)};
 }
 function addAttachment(kind){
   const accept=kind==='image'?'image/*':'*/*';
@@ -16326,7 +16401,7 @@ function renderAttachments(){
   if(files.length)files.forEach(a=>{
     const ext=a.name.split('.').pop().toLowerCase();
     const icon={'pdf':'📄','doc':'📝','docx':'📝','xls':'📊','xlsx':'📊','ppt':'📋','pptx':'📋','zip':'📦','rar':'📦','mp4':'🎬','mp3':'🎵','txt':'📃'}[ext]||'📎';
-    const sz=a.backupSkipped?'未备份':attachmentSizeText(a.size);
+    const sz=a.url?'外部链接':(a.backupSkipped?'未备份':attachmentSizeText(a.size));
     h+=`<div class="att-item ${a.backupSkipped?'external-only':''}" onclick="downloadAtt('${a.id}')" title="${a.name}"><span class="att-icon">${icon}</span><span class="att-name">${a.name}</span><span class="att-size">${sz}</span><button class="att-del" onclick="event.stopPropagation();delAtt('${a.id}')" title="删除">🗑️</button></div>`;
   });
   el.innerHTML=h;
@@ -16334,6 +16409,7 @@ function renderAttachments(){
 function delAtt(id){if(!curDoc||!curDoc.attachments)return;curDoc.attachments=curDoc.attachments.filter(a=>a.id!==id);renderAttachments();saveS();}
 function downloadAtt(id){
   const a=curDoc?.attachments?.find(x=>x.id===id);if(!a)return;
+  if(a.url){window.open(a.url,'_blank','noopener');return;}
   if(!a.dataUrl){notify('该附件仅记录名称，未备份文件内容');return;}
   const link=document.createElement('a');link.href=a.dataUrl;link.download=a.name;link.click();
 }
@@ -16799,7 +16875,7 @@ function openInsertMenu(btn){
   m.style.cssText='position:fixed;z-index:200;background:var(--paper);border:1px solid var(--border2);border-radius:var(--r);box-shadow:var(--shadow2);overflow:hidden;min-width:120px;';
   const r=btn.getBoundingClientRect();
   m.style.top=(r.bottom+3)+'px';m.style.left=r.left+'px';
-  [['🖼 插入图片',()=>insertFile('image')],['📄 插入文件',()=>insertFile('file')]].forEach(([label,fn])=>{
+  [['🖼 插入图片',()=>insertFile('image')],['📄 插入文件',()=>insertFile('file')],['🔗 外部链接附件',()=>insertExternalAttachment()]].forEach(([label,fn])=>{
     const item=document.createElement('div');
     item.textContent=label;
     item.style.cssText='padding:7px 14px;cursor:pointer;font-size:12px;color:var(--ink2);transition:background .1s;';
@@ -16810,6 +16886,15 @@ function openInsertMenu(btn){
   });
   document.body.appendChild(m);_insertMenu=m;
   setTimeout(()=>document.addEventListener('click',function h(e){if(!m.contains(e.target)){m.remove();_insertMenu=null;document.removeEventListener('click',h);}},{once:false}),10);
+}
+function insertExternalAttachment(){
+  const url=prompt('输入附件网址或本机文件路径');
+  if(!url)return;
+  const name=prompt('附件名称',url.split('/').filter(Boolean).pop()||'外部附件')||'外部附件';
+  const att=externalAttachmentRecord(name,url);
+  const ed=document.getElementById('mt-rich');
+  if(ed){ed.focus();document.execCommand('insertHTML',false,attachmentInlineHtml(att));}
+  if(addAttachmentRecord(att)){renderAttachments();handleRichInput();}
 }
 function insertFile(kind){
   const inp=document.createElement('input');inp.type='file';
@@ -17177,6 +17262,20 @@ function monthKeyFromDate(dateStr){
   return ds.slice(0,7);
 }
 function currentMonthKey(){return monthKeyFromDate(selD);}
+function weekKeyFromDate(dateStr){
+  const ds=dateStr||selD||fmtD(today);
+  const date=parseD(ds);
+  const day=date.getDay()||7;
+  const monday=new Date(date.getFullYear(),date.getMonth(),date.getDate()-day+1);
+  const sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);
+  return `${fmtD(monday)}_${fmtD(sunday)}`;
+}
+function currentWeekKey(){return weekKeyFromDate(selD);}
+function weekPathParts(weekKey=currentWeekKey()){
+  const [start,end]=String(weekKey).split('_');
+  const [year,month]=String(start||fmtD(today)).split('-');
+  return {year,month,start,end,file:`week-${start}_${end}.json`};
+}
 function baseSyncDir(){
   const raw=String(GH.path||'menote-data.json').trim().replace(/^\/+|\/+$/g,'')||'menote-data.json';
   if(/\.json$/i.test(raw)){
@@ -17191,6 +17290,11 @@ function syncPathForMonth(monthKey=currentMonthKey()){
   const [y,m]=monthKey.split('-');
   return `${baseSyncDir()}/data/${y}/${m}.json`;
 }
+function syncPathForWeek(weekKey=currentWeekKey()){
+  if(GH.syncMode==='single')return GH.path||'menote-data.json';
+  const parts=weekPathParts(weekKey);
+  return `${baseSyncDir()}/data/${parts.year}/${parts.month}/${parts.file}`;
+}
 function getKnownSha(path){return (GH.shas&&GH.shas[path])||(path===(GH.path||'menote-data.json')?GH.sha:null)||null;}
 function setKnownSha(path,sha){
   if(!GH.shas)GH.shas={};
@@ -17198,6 +17302,7 @@ function setKnownSha(path,sha){
   if(path===(GH.path||'menote-data.json'))GH.sha=sha||null;
 }
 function recordMonth(rec){return String(rec?.date||'').slice(0,7);}
+function recordWeek(rec){return weekKeyFromDate(rec?.date||selD);}
 function recordStamp(rec){return Date.parse(rec?.updatedAt||rec?.createdAt||0)||0;}
 function plainJson(v){try{return JSON.stringify(v);}catch(e){return '';}}
 function conflictCopy(rec,kind){
@@ -17250,7 +17355,13 @@ function mergeSettings(localSettings={},remoteSettings={}){
 }
 function mergeRemotePayload(data){
   if(!data||typeof data!=='object')return;
-  if(data.scope==='month'&&data.month){
+  if(data.scope==='week'&&data.week){
+    const week=data.week;
+    const localDocs=S.docs.filter(d=>recordWeek(d)===week);
+    const localTodos=S.todos.filter(t=>recordWeek(t)===week);
+    S.docs=[...S.docs.filter(d=>recordWeek(d)!==week),...mergeRecordList(localDocs,data.docs||[],'doc')];
+    S.todos=[...S.todos.filter(t=>recordWeek(t)!==week),...mergeRecordList(localTodos,data.todos||[],'todo')];
+  }else if(data.scope==='month'&&data.month){
     const month=data.month;
     const localDocs=S.docs.filter(d=>recordMonth(d)===month);
     const localTodos=S.todos.filter(t=>recordMonth(t)===month);
@@ -17285,10 +17396,46 @@ async function fetchRemotePayload(path){
   if(!r.ok)throw await ghError(r);
   const d=await r.json();
   if(!d||typeof d.content!=='string')throw new Error(`远端备份不是可读取的 JSON 文件：${path}`);
-  let data;
-  try{data=JSON.parse(b64ToUtf8(d.content.replace(/\n/g,'')));}
-  catch(_error){throw new Error(`远端备份格式无效：${path}`);}
+  let raw='',data;
+  try{raw=b64ToUtf8(d.content.replace(/\n/g,''));data=parseRemoteBackupPayload(raw,path);}
+  catch(error){throw new Error(`远端备份格式无效：${path}（${error.message||'不是 JSON'}）`);}
   return{sha:d.sha,data};
+}
+function parseRemoteBackupPayload(raw,path=''){
+  let data=JSON.parse(String(raw||''));
+  if(data&&typeof data==='object'&&typeof data.content==='string'){
+    data=JSON.parse(data.content);
+  }
+  if(data&&typeof data==='object'&&typeof data.data==='string'){
+    data=JSON.parse(data.data);
+  }else if(data&&typeof data==='object'&&data.data&&typeof data.data==='object'){
+    data=data.data;
+  }
+  if(data&&typeof data==='object'&&data.payload&&typeof data.payload==='object'){
+    data=data.payload;
+  }
+  if(!data||typeof data!=='object')throw new Error('不是有效对象');
+  const hasRecords=Array.isArray(data.docs)||Array.isArray(data.todos);
+  const hasMonthEnvelope=data.scope==='month'&&typeof data.month==='string';
+  const hasWeekEnvelope=data.scope==='week'&&typeof data.week==='string';
+  const hasFullEnvelope=data.scope==='full'||Number.isFinite(Number(data.schemaVersion));
+  if(!hasRecords&&!(hasWeekEnvelope||hasMonthEnvelope||hasFullEnvelope))throw new Error('缺少 docs / todos 数据');
+  if(!Array.isArray(data.docs))data.docs=[];
+  if(!Array.isArray(data.todos))data.todos=[];
+  if(!Array.isArray(data.notebooks))data.notebooks=[];
+  if(!Array.isArray(data.tags))data.tags=[];
+  if(!data.settings||typeof data.settings!=='object')data.settings={};
+  if(!data.month&&/\/(\d{4})\/(\d{2})\.json$/i.test(path||'')){
+    const match=String(path).match(/\/(\d{4})\/(\d{2})\.json$/i);
+    data.month=`${match[1]}-${match[2]}`;
+    data.scope=data.scope||'month';
+  }
+  if(!data.week&&/\/week-(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})\.json$/i.test(path||'')){
+    const match=String(path).match(/\/week-(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})\.json$/i);
+    data.week=`${match[1]}_${match[2]}`;
+    data.scope=data.scope||'week';
+  }
+  return data;
 }
 async function fetchRemoteDirectory(path){
   const r=await fetch(ghContentsUrl(path),{headers:ghHeaders(),cache:'no-store'});
@@ -17303,8 +17450,12 @@ async function listRemoteMonthlyPaths(){
   const years=await fetchRemoteDirectory(root);
   const paths=[];
   for(const year of years.filter(item=>item.type==='dir')){
-    const months=await fetchRemoteDirectory(year.path);
-    months.filter(item=>item.type==='file'&&/\.json$/i.test(item.name||'')).forEach(item=>paths.push(item.path));
+    const entries=await fetchRemoteDirectory(year.path);
+    entries.filter(item=>item.type==='file'&&/\.json$/i.test(item.name||'')).forEach(item=>paths.push(item.path));
+    for(const monthDir of entries.filter(item=>item.type==='dir')){
+      const weeks=await fetchRemoteDirectory(monthDir.path);
+      weeks.filter(item=>item.type==='file'&&/\.json$/i.test(item.name||'')).forEach(item=>paths.push(item.path));
+    }
   }
   return paths.sort();
 }
@@ -17315,6 +17466,7 @@ function addPullPath(paths,path){
 async function listRemotePullPaths(){
   const paths=[];
   (await listRemoteMonthlyPaths()).forEach(path=>addPullPath(paths,path));
+  addPullPath(paths,syncPathForWeek(currentWeekKey()));
   addPullPath(paths,syncPathForMonth(currentMonthKey()));
   addPullPath(paths,GH.path);
   addPullPath(paths,'menote-data.json');
@@ -17329,18 +17481,27 @@ async function putRemotePayload(path,payload,sha){
   const d=await r.json();
   return d.content?.sha||sha||null;
 }
+function buildWeekPayload(weekKey=currentWeekKey()){
+  return{
+    schemaVersion:DATA_SCHEMA_VERSION,scope:'week',week:weekKey,
+    exportedAt:new Date().toISOString(),productVersion:APP_VERSION,
+    docs:S.docs.filter(d=>recordWeek(d)===weekKey).map(documentForCloudBackup),
+    todos:S.todos.filter(t=>recordWeek(t)===weekKey),
+    notebooks:S.notebooks,tags:S.tags,settings:S.settings
+  };
+}
 function buildMonthPayload(monthKey=currentMonthKey()){
   return{
     schemaVersion:DATA_SCHEMA_VERSION,scope:'month',month:monthKey,
     exportedAt:new Date().toISOString(),productVersion:APP_VERSION,
-    docs:S.docs.filter(d=>recordMonth(d)===monthKey).map(documentForBackup),
+    docs:S.docs.filter(d=>recordMonth(d)===monthKey).map(documentForCloudBackup),
     todos:S.todos.filter(t=>recordMonth(t)===monthKey),
     notebooks:S.notebooks,tags:S.tags,settings:S.settings
   };
 }
 function buildSyncPayload(monthKey=currentMonthKey()){
-  if(GH.syncMode==='single')return buildExportPayload();
-  return buildMonthPayload(monthKey);
+  if(GH.syncMode==='single')return buildCloudExportPayload();
+  return buildWeekPayload(currentWeekKey());
 }
 
 // Push local data → GitHub
@@ -17349,8 +17510,8 @@ async function syncPush({silent=false}={}){
   if(!ensureGHReady({openSettings:true}))return;
   setSyncing();
   try{
-    const month=currentMonthKey();
-    const path=syncPathForMonth(month);
+    const week=currentWeekKey();
+    const path=syncPathForWeek(week);
     const knownSha=getKnownSha(path);
     const remote=await fetchRemotePayload(path);
     if(remote&&(!knownSha||remote.sha!==knownSha)){
@@ -17361,7 +17522,7 @@ async function syncPush({silent=false}={}){
       notify('发现其他设备的新修改，已合并并保留双方内容。请再次点击推送。',6500);
       return;
     }
-    const payload=buildSyncPayload(month);
+    const payload=buildSyncPayload();
     const newSha=await putRemotePayload(path,payload,remote?.sha||knownSha);
     setKnownSha(path,newSha);
     GH.lastSync=new Date().toISOString();
@@ -17379,8 +17540,11 @@ async function syncPull(){
     const paths=await listRemotePullPaths();
     let merged=0;
     let usedLegacy=false;
+    let skipped=0;
     for(const path of paths){
-      const remote=await fetchRemotePayload(path);
+      let remote=null;
+      try{remote=await fetchRemotePayload(path);}
+      catch(error){skipped+=1;console.warn('MeNote skipped invalid remote backup',path,error);continue;}
       if(remote){
         setKnownSha(path,remote.sha);
         mergeRemotePayload(remote.data);
@@ -17394,7 +17558,7 @@ async function syncPull(){
     renderCal();renderDayOutline();renderRight();renderMid();renderWorldClock();renderQuickDock();
     GH.lastSync=new Date().toISOString();
     saveGH();updateSyncUI();
-    notify(usedLegacy?'☁ 已从 GitHub 合并按月数据和兼容备份':`☁ 已从 GitHub 合并 ${merged} 个月的数据`);
+    notify(usedLegacy?'☁ 已从 GitHub 合并按周数据和兼容备份':`☁ 已从 GitHub 合并 ${merged} 个备份切片`);
   }catch(e){setSyncErr('拉取失败');notify('❌ 拉取失败：'+e.message,4000);console.error(e);}
 }
 
@@ -17407,6 +17571,9 @@ async function syncNow(){
 
 function buildExportPayload(){
   return{schemaVersion:DATA_SCHEMA_VERSION,scope:'full',exportedAt:new Date().toISOString(),productVersion:APP_VERSION,docs:S.docs.map(documentForBackup),todos:S.todos,notebooks:S.notebooks,tags:S.tags,settings:S.settings};
+}
+function buildCloudExportPayload(){
+  return{schemaVersion:DATA_SCHEMA_VERSION,scope:'full',exportedAt:new Date().toISOString(),productVersion:APP_VERSION,docs:S.docs.map(documentForCloudBackup),todos:S.todos,notebooks:S.notebooks,tags:S.tags,settings:S.settings};
 }
 
 window.MeNoteGithubBridge={
@@ -18009,7 +18176,7 @@ document.addEventListener('DOMContentLoaded',init);
   <img src="" alt="preview">
 </div>
 
-<div id="ver-badge">MeNote v0.11.0-public-alpha.12-demo.20260606.1</div>
+<div id="ver-badge">MeNote v0.11.0-public-alpha.15-demo.20260607.1</div>
 
 <!-- GITHUB SYNC SETTINGS -->
 <div class="scrim" id="gh-overlay" data-module="OVERLAY.GITHUB_SYNC">
