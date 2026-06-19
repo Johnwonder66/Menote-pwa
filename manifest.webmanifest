@@ -1,0 +1,19 @@
+{
+  "name": "咪历 MeNote",
+  "short_name": "咪历",
+  "description": "以日历为入口的个人知识与事务管理",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F2EC",
+  "theme_color": "#7B1D1D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/menote-cat-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

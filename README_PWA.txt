@@ -1,5 +1,7 @@
 咪历 MeNote PWA 标准版
 
+具体版本见同目录 VERSION 文件。
+
 发布方法：
 1. 将本目录中的 index.html 和 assets/ 上传到 HTTPS 静态网站根目录。
 2. 用 iPhone Safari、Android Chrome/Edge 打开该 HTTPS 地址。
