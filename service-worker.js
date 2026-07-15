@@ -1,4 +1,4 @@
-const CACHE='menote-0-12-0-rc-14';
+const CACHE='menote-0-12-0-rc-18';
 const BASE=new URL('./',self.location.href);
 const PRECACHE=[
   './',

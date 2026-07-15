@@ -1,9 +1,9 @@
 # 咪历 MeNote PWA 发布到 GitHub Pages
 
-当前版本：`v0.12.0-rc.14`
+当前版本：`v0.12.0-rc.18`
 
-交付包：`MeNote-pwa-v0.12.0-rc.14.zip`
-版本目录：`build/pwa-v0.12.0-rc.14/`
+交付包：`MeNote-pwa-v0.12.0-rc.18.zip`
+版本目录：`build/pwa-v0.12.0-rc.18/`
 
 ## 发布内容
 
@@ -36,13 +36,13 @@ assets/
 
 ```bash
 cd "/Volumes/Lexar 1T/Documents/Codex/笔记App"
-unzip MeNote-pwa-v0.12.0-rc.14.zip -d /tmp/menote-pwa-upload
-cd /tmp/menote-pwa-upload/build/pwa-v0.12.0-rc.14
+unzip MeNote-pwa-v0.12.0-rc.18.zip -d /tmp/menote-pwa-upload
+cd /tmp/menote-pwa-upload/build/pwa-v0.12.0-rc.18
 git init
 git branch -M main
 git remote add origin https://github.com/Johnwonder66/MeNote-PWA.git
 git add index.html manifest.webmanifest service-worker.js VERSION README_PWA.txt assets
-git commit -m "Publish MeNote PWA v0.12.0-rc.14"
+git commit -m "Publish MeNote PWA v0.12.0-rc.18"
 git push -u origin main
 ```
 
@@ -57,4 +57,4 @@ git push -u origin main
 - PWA 数据默认保存在该站点对应的浏览器本地存储中，升级或清理站点数据前应导出备份。
 - 浏览器版不能完整支持本地文件夹快捷方式、外部程序快捷方式或桌面原生桥接。
 - 定位、通知和目录权限受浏览器及操作系统策略限制。
-- GitHub Pages PWA 是可选网页版交付；Mac 和 Windows 桌面版仍是 RC14 的主要验证目标。
+- GitHub Pages PWA 与 Mac、Windows 轻量版同步为 RC18；PWA 可按笔记本和分区筛选、选择保存位置并连续导出与桌面版相同的 AI 分析 JSON。

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>咪历 MeNote v0.12.0-rc.14</title>
+<title>咪历 MeNote v0.12.0-rc.18</title>
 <meta name="theme-color" content="#F5F2EC">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -274,6 +274,8 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .ios-calculator-icon i{display:block;border-radius:50%;background:#73777C;}
 .ios-calculator-icon i:nth-child(3n){background:#F29B38;}
 .ios-calculator-icon i:nth-child(-n+3){background:#B8BDC2;}
+.ios-ai-icon{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7B1D1D,#B9553D);color:#FFF8E8;}
+.ios-ai-icon b{font-family:Arial,"Noto Sans SC",sans-serif;font-size:9px;line-height:1;letter-spacing:-.2px;}
 .ios-backup-icon{background:#fff;display:block;}
 .ios-backup-icon::before{content:'';position:absolute;left:5px;right:5px;top:4px;height:12px;border:1.5px solid #526B73;border-radius:2px;background:linear-gradient(#E9F0F3 0 4px,#fff 4px);}
 .ios-backup-icon::after{content:'';position:absolute;left:7px;right:7px;bottom:4px;height:4px;border-radius:1px;background:#9A7B3C;}
@@ -497,6 +499,11 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .wt-meta .wt-actions{display:inline-flex;}
 .wt-meta .wt-btn{width:22px;height:22px;font-size:12px;}
 .mm-it{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink3);}
+.report-meta-fields{flex:1 0 100%;display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;padding-top:5px;border-top:1px dashed var(--border);}
+.report-meta-title{font-size:10px;font-weight:700;color:var(--gold);}
+.report-meta-fields .report-text{width:112px;}
+.report-meta-fields .report-next{flex:1;min-width:190px;}
+.report-meta-fields .report-next .report-text{width:auto;min-width:130px;flex:1;}
 .mm-sel,.mm-inp{
   background:var(--paper);border:1px solid var(--border);border-radius:3px;
   color:var(--ink);font-size:10px;padding:2px 5px;font-family:'Noto Sans SC',sans-serif;outline:none;
@@ -795,7 +802,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .modal-foot{padding:var(--s3) var(--s6);border-top:1px solid var(--line-2);display:flex;justify-content:flex-end;gap:var(--s2);}
 .todo-capture-modal .m-head{padding:9px 16px;}
 .todo-capture-modal .m-head .t{font-size:14px;}
-.todo-capture-modal .m-body{display:flex;flex-direction:column;gap:10px;padding:18px 22px 14px;}
+.todo-capture-modal .m-body{display:flex;flex-direction:column;gap:10px;padding:18px 22px 14px;max-height:min(72vh,620px);overflow-y:auto;}
 .todo-capture-input{width:100%;min-height:66px;border:1px solid var(--line-1);border-radius:var(--r-md);padding:14px 16px;background:var(--surface);color:var(--ink-1);font-family:var(--font-sans);font-size:21px;font-weight:600;outline:0;box-shadow:inset 0 1px 2px rgba(42,36,32,.04);}
 .todo-capture-input:focus{border-color:var(--brand-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-blue) 14%,transparent);}
 .todo-capture-input::placeholder{color:var(--ink-4);}
@@ -816,6 +823,15 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(42,36,32
 .todo-capture-rem{grid-column:4 / span 3;grid-row:2;}
 .todo-capture-rem>div{display:grid;grid-template-columns:16px minmax(0,62px) minmax(0,74px);gap:5px;align-items:center;}
 .todo-capture-rem input[type="checkbox"]{width:14px;height:14px;accent-color:var(--brand-red);}
+.todo-report-divider{grid-column:1 / -1;margin-top:3px;padding-top:8px;border-top:1px dashed var(--line-2);font-size:10px;font-weight:700;color:var(--brand-gold);}
+.todo-report-half{grid-column:span 3;}
+.todo-report-status{grid-column:span 2;}
+.todo-report-deadline{grid-column:span 4;}
+.todo-report-next{grid-column:span 4;}
+.todo-report-include{grid-column:span 2;}
+.todo-report-include>div{height:28px;display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);}
+.todo-report-include input{width:14px;height:14px;accent-color:var(--brand-red);}
+.todo-capture-options .mf-inp{width:100%;height:28px;min-width:0;padding:0 6px;font-size:11px;}
 .todo-rem-value{padding:0 3px!important;text-align:center;}
 .todo-rem-unit{padding:0 3px!important;}
 .mfb{height:34px;padding:0 16px;border-radius:var(--r-sm);font-size:13px;cursor:pointer;border:1px solid var(--line-1);background:var(--surface);color:var(--ink-1);font-weight:500;display:inline-flex;align-items:center;}
@@ -1207,6 +1223,30 @@ button,input,select,textarea,a{touch-action:manipulation;}
 .dc-note{font-size:10px;color:var(--ink3);line-height:1.65;}
 .dc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
 .dc-auto-toggle{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--ink2);cursor:pointer;}
+#ai-export-overlay{z-index:240;align-items:flex-start;padding:72px 16px 20px;box-sizing:border-box;}
+.ai-export-modal{width:590px;max-width:96vw;max-height:calc(100vh - 92px);}
+.ai-export-modal>.m-head,.ai-export-modal>.m-foot{position:relative;z-index:2;flex:0 0 auto;background:var(--surface);}
+.ai-export-body{display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+.ai-export-intro{display:flex;flex-direction:column;gap:4px;padding:11px 13px;border-radius:var(--r-md);background:var(--surface-2);font-size:11px;color:var(--ink2);line-height:1.55;}
+.ai-export-intro strong{color:var(--ink1);font-size:12px;}
+.ai-export-group{border:1px solid var(--line-1);border-radius:var(--r-md);padding:12px;}
+.ai-export-group-title{margin-bottom:9px;font-family:var(--font-serif);font-size:12px;font-weight:700;color:var(--ink1);}
+.ai-export-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;}
+.ai-export-fields label{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink3);}
+.ai-export-fields label>span{width:50px;flex:0 0 auto;}
+.ai-export-fields select,.ai-export-fields input{min-width:0;flex:1;height:30px;border:1px solid var(--line-1);border-radius:var(--r-sm);background:var(--surface);color:var(--ink1);padding:0 8px;font:inherit;}
+.ai-export-fields input:disabled{opacity:.55;background:var(--surface-2);}
+.ai-export-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:11px;color:var(--ink2);}
+.ai-export-checks label,.ai-export-options label{display:flex;align-items:flex-start;gap:7px;cursor:pointer;}
+.ai-export-checks input,.ai-export-options input{margin-top:1px;accent-color:var(--brand-red);}
+.ai-export-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;}
+.ai-export-options span{display:flex;min-width:0;flex-direction:column;gap:2px;}
+.ai-export-options strong{font-size:11px;color:var(--ink2);font-weight:600;}
+.ai-export-options small{font-size:9px;color:var(--ink3);line-height:1.45;}
+.ai-export-preview{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 13px;border:1px solid var(--line-1);border-radius:var(--r-md);font-size:10px;color:var(--ink3);line-height:1.5;}
+.ai-export-preview strong{color:var(--brand-red);font-size:12px;}
+.ai-export-warning{font-size:9px;color:var(--ink3);line-height:1.55;}
+@media(max-width:640px){#ai-export-overlay{padding:52px 8px 8px}.ai-export-fields,.ai-export-options{grid-template-columns:1fr}.ai-export-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-export-preview{grid-template-columns:1fr}.ai-export-modal{max-height:calc(100vh - 60px)}}
 .mfb.disabled{opacity:.45;filter:grayscale(.5);}
 .license-modal{width:500px;max-width:95vw;}
 .license-body{display:flex;flex-direction:column;gap:12px;}
@@ -1929,6 +1969,13 @@ button,input,select,textarea,a{touch-action:manipulation;}
           <label class="todo-capture-due"><span>截止</span><input class="mf-sel todo-capture-field" type="datetime-local" id="td-due"></label>
           <label><span>重复</span><select class="mf-sel" id="td-repeat"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option><option value="monthly">每月</option></select></label>
           <label class="todo-capture-rem"><span>提醒</span><div><input id="td-rem-enabled" type="checkbox" onchange="toggleTodoModalReminder(this.checked)"><input class="mf-sel todo-rem-value" id="td-rem" type="number" min="0" step="1" value="10" disabled><select class="mf-sel todo-rem-unit" id="td-rem-unit" disabled></select></div></label>
+          <div class="todo-report-divider">报告字段</div>
+          <label class="todo-report-half"><span>项目</span><input class="mf-inp" id="td-project" type="text" placeholder="项目名"></label>
+          <label class="todo-report-half"><span>客户</span><input class="mf-inp" id="td-client" type="text" placeholder="客户名"></label>
+          <label class="todo-report-status"><span>工作状态</span><select class="mf-sel" id="td-report-status"></select></label>
+          <label class="todo-report-deadline"><span>报告截止</span><input class="mf-inp" id="td-report-deadline" type="datetime-local"></label>
+          <label class="todo-report-next"><span>下一步</span><input class="mf-inp" id="td-next-action" type="text" placeholder="下一步行动"></label>
+          <label class="todo-report-include"><span>月报 / 周报</span><div><input id="td-include-report" type="checkbox" checked> 纳入报告</div></label>
         </div>
       </details>
     </div>
@@ -2224,6 +2271,7 @@ const {createWorldClockService}=__require("src/modules/features/world-clock/worl
 const {createDateTimeDefaultService}=__require("src/modules/core/date-time-default-service.js");
 const {createWorkTimerService}=__require("src/modules/features/work-timer/work-timer-service.js");
 const {createLicenseService}=__require("src/modules/core/license-service.js");
+const {createAiAnalysisExportService}=__require("src/modules/features/export/ai-analysis-export-service.js");
 const bus=createEventBus();
 const storage=createLocalStorageAdapter();
 const store=createStore({adapter:storage,bus});
@@ -2258,6 +2306,7 @@ const fullTextSearch=createFullTextSearchService();
 const worldClocks=createWorldClockService();
 const workTimers=createWorkTimerService();
 const license=createLicenseService();
+const aiAnalysisExports=createAiAnalysisExportService();
 
 backups.register(createGithubBackupProvider(window));
 
@@ -2265,7 +2314,7 @@ window.MeNoteRuntime={
   version:versionInfo(),
   bus,
   store,
-  integrations:{backups,timelineInsights,location,locationGeocoder,reminders,autosave,richTables,calendarMonths,recordDefaults,dockShortcuts,timelineRanges,timelineFilters,importRestore,formatPainter,richExports,weather,calculator,runtimeHealth,editorContent,outlineTrees,editorAutosave,locationMaps,browserNotifications,persistenceCompat,documentConversions,editorViews,fullTextSearch,worldClocks,dateTimes,workTimers,license}
+  integrations:{backups,timelineInsights,location,locationGeocoder,reminders,autosave,richTables,calendarMonths,recordDefaults,dockShortcuts,timelineRanges,timelineFilters,importRestore,formatPainter,richExports,aiAnalysisExports,weather,calculator,runtimeHealth,editorContent,outlineTrees,editorAutosave,locationMaps,browserNotifications,persistenceCompat,documentConversions,editorViews,fullTextSearch,worldClocks,dateTimes,workTimers,license}
 };
 
 window.addEventListener('beforeunload',()=>autosave.flushAll());
@@ -2273,9 +2322,9 @@ window.dispatchEvent(new CustomEvent('menote:runtime-ready',{detail:window.MeNot
 Object.assign(__exports,{});
 },
 "src/modules/config/version.js":function(__require,__exports){
-const APP_VERSION='v0.12.0-rc.14';
-const BUILD_VERSION='v0.12.0-rc.14-demo.20260618.1';
-const BUILD_DATE='2026-06-18';
+const APP_VERSION='v0.12.0-rc.18';
+const BUILD_VERSION='v0.12.0-rc.18-demo.20260714.4';
+const BUILD_DATE='2026-07-14';
 const DATA_SCHEMA_VERSION=3;
 const STORAGE_KEY='menote_store_v3';
 const LEGACY_STORAGE_KEYS=['menote_store_v2','menote_store_v1','menote_v057'];
@@ -3035,24 +3084,37 @@ Object.assign(__exports,{"createCalendarMonthService":createCalendarMonthService
 },
 "src/modules/core/record-defaults.js":function(__require,__exports){
 function createRecordDefaults({defaultTag='工作'}={}){
+  const reportStatuses=new Set(['planned','in_progress','blocked','completed','paused']);
   function tags(value){
     return Array.isArray(value)?[...value]:[defaultTag];
   }
 
+  function reportFields(record={},fallbackStatus='planned'){
+    const inferred=record.checked?'completed':fallbackStatus;
+    return{
+      projectName:String(record.projectName||''),
+      clientName:String(record.clientName||''),
+      nextAction:String(record.nextAction||''),
+      reportStatus:reportStatuses.has(record.reportStatus)?record.reportStatus:inferred,
+      reportDeadline:String(record.reportDeadline||''),
+      includeInReport:record.includeInReport!==false
+    };
+  }
+
   function createDocument(record={}){
-    return {...record,tags:tags(record.tags),checked:!!record.checked,watching:!!record.watching,archived:!!record.archived,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
+    return {...record,...reportFields(record,'planned'),tags:tags(record.tags),checked:!!record.checked,watching:!!record.watching,archived:!!record.archived,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   function createTodo(record={}){
-    return {...record,tags:tags(record.tags),checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
+    return {...record,...reportFields(record,'planned'),tags:tags(record.tags),checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   function normalizeDocument(record={}){
-    return {...record,tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,watching:!!record.watching,archived:!!record.archived,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
+    return {...record,...reportFields(record,'in_progress'),tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,watching:!!record.watching,archived:!!record.archived,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   function normalizeTodo(record={}){
-    return {...record,tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
+    return {...record,...reportFields(record,'in_progress'),tags:Array.isArray(record.tags)?record.tags:[],checked:!!record.checked,reminderEnabled:record.reminderEnabled===true,repeatRule:String(record.repeatRule||'none'),workTimer:record.workTimer||null};
   }
 
   return {defaultTag,createDocument,createTodo,normalizeDocument,normalizeTodo};
@@ -3755,6 +3817,12 @@ function createDocumentConversionService({editorContent}={}){
       sectionId:doc.sectionId||'section_unassigned',
       location:doc.location||null,
       workTimer:doc.workTimer||null,
+      projectName:doc.projectName||'',
+      clientName:doc.clientName||'',
+      nextAction:doc.nextAction||'',
+      reportStatus:doc.reportStatus||'in_progress',
+      reportDeadline:doc.reportDeadline||'',
+      includeInReport:doc.includeInReport!==false,
       checked:false,
       status:'open',
       deleted:false,
@@ -3780,6 +3848,12 @@ function createDocumentConversionService({editorContent}={}){
       sectionId:todo.sectionId||'section_unassigned',
       location:todo.location||null,
       workTimer:todo.workTimer||null,
+      projectName:todo.projectName||'',
+      clientName:todo.clientName||'',
+      nextAction:todo.nextAction||'',
+      reportStatus:todo.reportStatus||'in_progress',
+      reportDeadline:todo.reportDeadline||'',
+      includeInReport:todo.includeInReport!==false,
       updatedAt:now
     });
     if(type==='memo')doc.nodes=[makeNode(title)];
@@ -3823,6 +3897,12 @@ function createEditorViewService({dateTimes}={}){
       reminderEnabled:doc.reminderEnabled===true,
       repeatRule:String(doc.repeatRule||'none'),
       checked:!!doc.checked,
+      projectName:String(doc.projectName||''),
+      clientName:String(doc.clientName||''),
+      nextAction:String(doc.nextAction||''),
+      reportStatus:String(doc.reportStatus||'in_progress'),
+      reportDeadlineLocal:dueLocal(doc.reportDeadline),
+      includeInReport:doc.includeInReport!==false,
       content:doc.content||'<p></p>',
       nodes:Array.isArray(doc.nodes)?doc.nodes:[]
     };
@@ -3836,7 +3916,13 @@ function createEditorViewService({dateTimes}={}){
       dueLocal:dueLocal(todo.due),
       reminderLead:Number(todo.reminderLead||0),
       reminderEnabled:todo.reminderEnabled===true,
-      checked:!!todo.checked
+      checked:!!todo.checked,
+      projectName:String(todo.projectName||''),
+      clientName:String(todo.clientName||''),
+      nextAction:String(todo.nextAction||''),
+      reportStatus:String(todo.reportStatus||'in_progress'),
+      reportDeadlineLocal:dueLocal(todo.reportDeadline),
+      includeInReport:todo.includeInReport!==false
     };
   }
 
@@ -4117,6 +4203,285 @@ function createLicenseService(){
   return {normalizePlan,limits,canUse,limit,allPlans};
 }
 Object.assign(__exports,{"createLicenseService":createLicenseService});
+},
+"src/modules/features/export/ai-analysis-export-service.js":function(__require,__exports){
+const REPORT_LABELS={
+  weekly:'周报',
+  monthly:'月报',
+  review:'阶段复盘',
+  planning:'行动计划'
+};
+
+const TYPE_LABELS={memo:'日程',note:'笔记',todo:'待办事项'};
+const REPORT_STATUS_LABELS={planned:'计划中',in_progress:'进行中',blocked:'受阻',completed:'已完成',paused:'暂缓'};
+
+function pad(value){return String(value).padStart(2,'0');}
+function localDate(value){return `${value.getFullYear()}-${pad(value.getMonth()+1)}-${pad(value.getDate())}`;}
+function startOfDay(value){return new Date(value.getFullYear(),value.getMonth(),value.getDate());}
+function shiftDays(value,days){const next=startOfDay(value);next.setDate(next.getDate()+days);return next;}
+function startOfWeek(value){const day=startOfDay(value);return shiftDays(day,-((day.getDay()+6)%7));}
+function endOfMonth(value){return new Date(value.getFullYear(),value.getMonth()+1,0);}
+
+function decodeEntities(value=''){
+  const named={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
+  return String(value).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,(full,key)=>{
+    const lower=key.toLowerCase();
+    if(named[lower]!==undefined)return named[lower];
+    const code=lower.startsWith('#x')?parseInt(lower.slice(2),16):parseInt(lower.slice(1),10);
+    return Number.isFinite(code)?String.fromCodePoint(code):full;
+  });
+}
+
+function plainText(value=''){
+  return decodeEntities(String(value)
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi,' ')
+    .replace(/<\s*br\s*\/?\s*>/gi,'\n')
+    .replace(/<\/(p|div|li|tr|h[1-6]|blockquote)>/gi,'\n')
+    .replace(/<[^>]+>/g,' '))
+    .replace(/\u00a0/g,' ')
+    .replace(/[ \t]+/g,' ')
+    .replace(/ *\n */g,'\n')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
+function redact(value=''){
+  return String(value)
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[已隐藏邮箱]')
+    .replace(/(^|[^\d])(?:\+?86[ -]?)?1[3-9]\d{9}(?!\d)/g,'$1[已隐藏手机号]')
+    .replace(/(?:https?:\/\/|www\.)[^\s<>()，。；;]+/gi,'[已隐藏链接]');
+}
+
+function sensitiveText(value,enabled){
+  const text=plainText(value);
+  return enabled?redact(text):text;
+}
+
+function locationText(location){
+  if(!location)return '';
+  if(typeof location==='string')return location;
+  return String(location.name||location.address||location.label||location.formattedAddress||'').trim();
+}
+
+function outlineText(nodes=[],redactSensitive=false,depth=0){
+  const rows=[];
+  for(const node of nodes||[]){
+    const text=sensitiveText(node?.text||node?.title||'',redactSensitive);
+    const note=sensitiveText(node?.note||'',redactSensitive);
+    if(text||note)rows.push(`${'  '.repeat(depth)}${node?.checked?'[x]':'[ ]'} ${text}${note?` — ${note}`:''}`.trimEnd());
+    rows.push(...outlineText(node?.children||[],redactSensitive,depth+1));
+  }
+  return rows.join('\n').trim();
+}
+
+function durationMs(segments=[],now=new Date()){
+  return (segments||[]).reduce((total,segment)=>{
+    const start=Date.parse(segment?.start||'');
+    const end=Date.parse(segment?.end||'')||now.getTime();
+    return total+(Number.isFinite(start)?Math.max(0,end-start):0);
+  },0);
+}
+
+function timerSummary(timer,now){
+  if(!timer||!Array.isArray(timer.focusSegments)||!timer.focusSegments.length)return null;
+  return {
+    focusMinutes:Math.round(durationMs(timer.focusSegments,now)/60000),
+    interruptionCount:Math.max(0,Number(timer.interruptions)||0),
+    status:String(timer.status||'idle')
+  };
+}
+
+function notebookMaps(notebooks=[]){
+  const books=new Map(),sections=new Map();
+  for(const book of notebooks||[]){
+    books.set(book.id,String(book.name||'未命名笔记本'));
+    for(const section of book.sections||[])sections.set(`${book.id}:${section.id}`,String(section.name||'未分区'));
+  }
+  return{books,sections};
+}
+
+function increment(target,key){if(key)target[key]=(target[key]||0)+1;}
+
+function createAiAnalysisExportService({now=()=>new Date()}={}){
+  function resolvePeriod(preset='this-week',{from='',to='',today=now()}={}){
+    const current=startOfDay(today instanceof Date?today:new Date(today));
+    let start=current,end=current;
+    if(preset==='this-week'){
+      start=startOfWeek(current);end=shiftDays(start,6);
+    }else if(preset==='last-week'){
+      start=shiftDays(startOfWeek(current),-7);end=shiftDays(start,6);
+    }else if(preset==='this-month'){
+      start=new Date(current.getFullYear(),current.getMonth(),1);end=endOfMonth(current);
+    }else if(preset==='last-month'){
+      start=new Date(current.getFullYear(),current.getMonth()-1,1);end=endOfMonth(start);
+    }else if(preset==='all'){
+      return{preset,from:'',to:'',label:'全部时间'};
+    }else{
+      const a=String(from||localDate(current)),b=String(to||a);
+      return{preset:'custom',from:a<=b?a:b,to:a<=b?b:a,label:`${a<=b?a:b} 至 ${a<=b?b:a}`};
+    }
+    return{preset,from:localDate(start),to:localDate(end),label:`${localDate(start)} 至 ${localDate(end)}`};
+  }
+
+  function prompt(reportType,period,scopeLabel='全部笔记本 / 全部分区'){
+    const label=REPORT_LABELS[reportType]||REPORT_LABELS.review;
+    const structure={
+      weekly:'本周概览、已完成事项、关键成果、未完成事项与原因、风险与阻塞、下周计划',
+      monthly:'本月概览、主要成果、完成率与时间投入、主题趋势、未完成事项、下月重点',
+      planning:'现状摘要、优先事项、未完成与逾期事项、建议行动顺序、下一阶段计划',
+      review:'阶段概览、主要活动与成果、完成情况、主题与趋势、问题与风险、下一步建议'
+    }[reportType]||'阶段概览、主要活动与成果、完成情况、主题与趋势、问题与风险、下一步建议';
+    return `请分析这份“咪历 MeNote AI 分析文件”，生成${label}。\n\n要求：\n1. 只根据文件中的 records 和 summary 得出结论，不要补写或虚构不存在的事项。\n2. 报告时间：${period.label}；内容归属：${scopeLabel}。\n3. 报告结构：${structure}。\n4. 优先按 notebook、section、projectName 和 clientName 归类，直接使用 reportStatus、deadline、nextAction，不要从标题猜测已有明确字段的内容。\n5. 明确区分“数据事实”和“分析建议”；数据不足时直接说明。\n6. 合并重复事项，突出高优先级、逾期、受阻、未完成和投入时间较多的内容。\n7. 使用简洁中文，可使用表格，但不要泄露或猜测被隐藏的信息。`;
+  }
+
+  function build(state={},options={}){
+    const exportedAt=now();
+    const period=resolvePeriod(options.preset||'this-week',{from:options.from,to:options.to,today:options.today||exportedAt});
+    const types={memo:true,note:true,todo:true,...options.types};
+    const includeBody=options.includeBody!==false;
+    const includeLocation=options.includeLocation===true;
+    const includeExactTime=options.includeExactTime!==false;
+    const redactSensitive=options.redactSensitive!==false;
+    const includeCompleted=options.includeCompleted!==false;
+    const includeOpen=options.includeOpen!==false;
+    const reportType=REPORT_LABELS[options.reportType]?options.reportType:'review';
+    const maps=notebookMaps(state.notebooks||[]);
+    const selectedNotebookId=String(options.notebookId||'all');
+    const selectedSectionId=selectedNotebookId==='all'?'all':String(options.sectionId||'all');
+    const selectedNotebook=selectedNotebookId==='all'?'全部笔记本':maps.books.get(selectedNotebookId)||'默认笔记本';
+    const selectedSection=selectedSectionId==='all'?'全部分区':maps.sections.get(`${selectedNotebookId}:${selectedSectionId}`)||'未分区';
+    const scopeLabel=`${selectedNotebook} / ${selectedSection}`;
+    const records=[];
+    let excludedFromReportCount=0;
+
+    function inPeriod(record){
+      const date=String(record.date||'').slice(0,10);
+      if(!date)return period.preset==='all';
+      return period.preset==='all'||date>=period.from&&date<=period.to;
+    }
+    function includeStatus(record,type){
+      if(type==='note')return true;
+      return record.checked?includeCompleted:includeOpen;
+    }
+    function assignmentIds(record){
+      return{
+        notebookId:String(record.notebookId||'notebook_default'),
+        sectionId:String(record.sectionId||'section_unassigned')
+      };
+    }
+    function includeAssignment(record){
+      const ids=assignmentIds(record);
+      return (selectedNotebookId==='all'||ids.notebookId===selectedNotebookId)
+        &&(selectedSectionId==='all'||ids.sectionId===selectedSectionId);
+    }
+    function assignment(record){
+      const ids=assignmentIds(record);
+      return{
+        notebook:maps.books.get(ids.notebookId)||'默认笔记本',
+        section:maps.sections.get(`${ids.notebookId}:${ids.sectionId}`)||'未分区'
+      };
+    }
+    function baseRecord(record,type){
+      const reportStatus=REPORT_STATUS_LABELS[record.reportStatus]?record.reportStatus:(record.checked?'completed':'in_progress');
+      const deadline=String(record.reportDeadline||record.due||(type==='memo'?record.endAt:'')||'');
+      const item={
+        recordNumber:records.length+1,
+        type,
+        typeLabel:TYPE_LABELS[type],
+        date:String(record.date||'').slice(0,10),
+        title:sensitiveText(record.title||'无标题',redactSensitive),
+        completed:type==='note'?null:!!record.checked,
+        priority:String(record.priority||'normal'),
+        tags:(record.tags||[]).map(tag=>sensitiveText(tag,redactSensitive)).filter(Boolean),
+        projectName:sensitiveText(record.projectName||'',redactSensitive),
+        clientName:sensitiveText(record.clientName||'',redactSensitive),
+        nextAction:sensitiveText(record.nextAction||'',redactSensitive),
+        reportStatus,
+        reportStatusLabel:REPORT_STATUS_LABELS[reportStatus],
+        deadline:deadline?(includeExactTime?deadline:deadline.slice(0,10)):'',
+        includeInReport:true,
+        ...assignment(record)
+      };
+      if(includeExactTime){
+        if(record.startAt)item.startAt=String(record.startAt);
+        if(record.endAt)item.endAt=String(record.endAt);
+      }
+      if(includeLocation){
+        const location=sensitiveText(locationText(record.location),redactSensitive);
+        if(location)item.location=location;
+      }
+      const timer=timerSummary(record.workTimer,exportedAt);
+      if(timer)item.focus=timer;
+      return item;
+    }
+
+    for(const doc of state.docs||[]){
+      const type=doc.type==='memo'?'memo':'note';
+      if(!types[type]||doc.deleted||doc.status==='trash'||doc.status==='deleted'||doc.archived||doc.status==='archived'||!inPeriod(doc)||!includeStatus(doc,type)||!includeAssignment(doc))continue;
+      if(doc.includeInReport===false){excludedFromReportCount+=1;continue;}
+      const item=baseRecord(doc,type);
+      if(includeBody){
+        const content=type==='memo'?outlineText(doc.nodes||[],redactSensitive):sensitiveText(doc.content||'',redactSensitive);
+        if(content)item.content=content;
+      }
+      records.push(item);
+    }
+    for(const todo of state.todos||[]){
+      if(!types.todo||todo.deleted||todo.status==='trash'||todo.status==='deleted'||!inPeriod(todo)||!includeStatus(todo,'todo')||!includeAssignment(todo))continue;
+      if(todo.includeInReport===false){excludedFromReportCount+=1;continue;}
+      const item=baseRecord(todo,'todo');
+      if(includeBody&&todo.content){
+        const content=sensitiveText(todo.content,redactSensitive);if(content)item.content=content;
+      }
+      records.push(item);
+    }
+    records.sort((a,b)=>a.date.localeCompare(b.date)||(a.deadline||'').localeCompare(b.deadline||'')||a.recordNumber-b.recordNumber);
+    records.forEach((record,index)=>{record.recordNumber=index+1;});
+
+    const summary={
+      totalRecords:records.length,
+      actionableRecords:0,
+      completedRecords:0,
+      openRecords:0,
+      completionRate:null,
+      focusMinutes:0,
+      excludedFromReportCount,
+      byType:{},byDate:{},byTag:{},byPriority:{},byNotebook:{},bySection:{},byProject:{},byClient:{},byReportStatus:{}
+    };
+    for(const record of records){
+      increment(summary.byType,record.typeLabel);increment(summary.byDate,record.date);increment(summary.byPriority,record.priority);
+      increment(summary.byNotebook,record.notebook);increment(summary.bySection,`${record.notebook} / ${record.section}`);
+      increment(summary.byProject,record.projectName||'未填写项目');increment(summary.byClient,record.clientName||'未填写客户');increment(summary.byReportStatus,record.reportStatusLabel);
+      record.tags.forEach(tag=>increment(summary.byTag,tag));
+      summary.focusMinutes+=record.focus?.focusMinutes||0;
+      if(record.completed!==null){summary.actionableRecords+=1;if(record.completed)summary.completedRecords+=1;else summary.openRecords+=1;}
+    }
+    if(summary.actionableRecords)summary.completionRate=Number((summary.completedRecords/summary.actionableRecords*100).toFixed(1));
+
+    return{
+      fileType:'MeNote AI Analysis Export',
+      formatVersion:3,
+      productVersion:String(options.productVersion||''),
+      exportedAt:exportedAt.toISOString(),
+      compatibility:{requiresApi:false,intendedFor:['ChatGPT','Claude','Gemini','其他支持 JSON 文件的 AI 工具']},
+      period,
+      report:{type:reportType,label:REPORT_LABELS[reportType],suggestedPrompt:prompt(reportType,period,scopeLabel)},
+      selection:{types:Object.keys(types).filter(key=>types[key]),includeCompleted,includeOpen,includeOnlyReportable:true,scope:{notebook:selectedNotebook,section:selectedSection,label:scopeLabel}},
+      privacy:{includeBody,includeLocation,includeExactTime,redactSensitive,attachmentsIncluded:false,recordIdsIncluded:false},
+      dataDictionary:{
+        memo:'日程或备忘',note:'笔记',todo:'待办事项',completed:'是否完成；笔记为 null',notebook:'记录所属笔记本',section:'记录所属分区',
+        projectName:'项目名',clientName:'客户名',nextAction:'明确填写的下一步行动',deadline:'报告截止时间；优先使用报告截止，旧数据回退到原截止或日程结束时间',
+        reportStatus:'工作状态：planned / in_progress / blocked / completed / paused',includeInReport:'是否纳入报告；导出 records 中均为 true',
+        priority:'优先级：low / normal / important / urgent',focusMinutes:'心血计时记录的实际投入分钟数'
+      },
+      summary,
+      records
+    };
+  }
+
+  return{resolvePeriod,plainText,redact,build};
+}
+Object.assign(__exports,{"createAiAnalysisExportService":createAiAnalysisExportService});
 }};
   const __cache={};
   function __require(id){
@@ -12674,8 +13039,8 @@ Object.assign(__exports,{"createLicenseService":createLicenseService});
 
 // source: src/core/store.js
 // ── STORE ──────────────────────────────────────────────────────
-const APP_VERSION='v0.12.0-rc.14';
-const DEMO_VERSION='v0.12.0-rc.14-demo.20260618.1';
+const APP_VERSION='v0.12.0-rc.18';
+const DEMO_VERSION='v0.12.0-rc.18-demo.20260714.4';
 const DATA_SCHEMA_VERSION=window.MeNoteRuntime?.version.DATA_SCHEMA_VERSION||1;
 const STORAGE_KEY=window.MeNoteRuntime?.version.STORAGE_KEY||'menote_store_v3';
 const LEGACY_STORAGE_KEY='menote_v057';
@@ -12732,6 +13097,7 @@ const DEFAULT_DOCK_ITEMS=[
   {id:'note',kind:'action',label:'笔记',icon:'📝',action:'note'},
   {id:'todo',kind:'action',label:'待办事项',icon:'☑',action:'todo'},
   {id:'calc',kind:'action',label:'计算器',icon:'🧮',action:'calc'},
+  {id:'ai-analysis',kind:'action',label:'AI 分析',icon:'AI',action:'ai-analysis'},
 ];
 const REMINDER_UNIT_MINUTES={minute:1,hour:60,day:1440,week:10080,month:43200};
 const DEFAULT_NOTEBOOK_ID='notebook_default';
@@ -14369,8 +14735,38 @@ function migrateEmbeddedImagesFromStore(){
 // source: src/ui/editor.js
 // ── MID COLUMN ─────────────────────────────────────────────────
 let editorMetaCollapsed=true;
+const REPORT_STATUS_LABELS={planned:'计划中',in_progress:'进行中',blocked:'受阻',completed:'已完成',paused:'暂缓'};
 function toggleEditorMeta(){editorMetaCollapsed=!editorMetaCollapsed;renderMid();}
 function metaSummaryText(parts=[]){return parts.filter(Boolean).map(part=>String(part)).join(' · ')||'未设置';}
+function reportStatusOptions(value){return Object.entries(REPORT_STATUS_LABELS).map(([key,label])=>`<option value="${key}" ${value===key?'selected':''}>${label}</option>`).join('');}
+function reportDeadlineLocal(value){return value?window.MeNoteRuntime.integrations.dateTimes.format(new Date(value)):'';}
+function reportMetaFieldsHtml(prefix,record={}){
+  const status=REPORT_STATUS_LABELS[record.reportStatus]?record.reportStatus:(record.checked?'completed':'in_progress');
+  return `<div class="report-meta-fields" aria-label="报告字段">
+    <span class="report-meta-title">报告字段</span>
+    <label class="mm-it">项目 <input class="mm-inp report-text" id="${prefix}-project" type="text" value="${esc(record.projectName||'')}" placeholder="项目名"></label>
+    <label class="mm-it">客户 <input class="mm-inp report-text" id="${prefix}-client" type="text" value="${esc(record.clientName||'')}" placeholder="客户名"></label>
+    <label class="mm-it">状态 <select class="mm-sel" id="${prefix}-report-status">${reportStatusOptions(status)}</select></label>
+    <label class="mm-it mm-due">报告截止 <input class="mm-inp" id="${prefix}-report-deadline" type="datetime-local" value="${reportDeadlineLocal(record.reportDeadline)}"></label>
+    <label class="mm-it report-next">下一步 <input class="mm-inp report-text" id="${prefix}-next-action" type="text" value="${esc(record.nextAction||'')}" placeholder="下一步行动"></label>
+    <label class="mm-it mm-check"><input id="${prefix}-include-report" type="checkbox" ${record.includeInReport!==false?'checked':''}> 纳入报告</label>
+  </div>`;
+}
+function readReportFields(prefix,record){
+  if(!record)return;
+  record.projectName=document.getElementById(`${prefix}-project`)?.value.trim()||'';
+  record.clientName=document.getElementById(`${prefix}-client`)?.value.trim()||'';
+  record.nextAction=document.getElementById(`${prefix}-next-action`)?.value.trim()||'';
+  record.reportStatus=document.getElementById(`${prefix}-report-status`)?.value||record.reportStatus||'in_progress';
+  const deadline=document.getElementById(`${prefix}-report-deadline`)?.value;
+  record.reportDeadline=deadline?new Date(deadline).toISOString():'';
+  record.includeInReport=document.getElementById(`${prefix}-include-report`)?.checked!==false;
+}
+function syncReportStatusFromChecked(record,checked){
+  if(!record)return;
+  if(checked)record.reportStatus='completed';
+  else if(record.reportStatus==='completed')record.reportStatus='in_progress';
+}
 function editorDocMetaSummary(doc,view){
   const parts=[view.typeText,view.tag?`标签 ${view.tag}`:'无标签'];
   if(doc.type==='note')parts.push(notebookUiBreadcrumb(doc));
@@ -14380,6 +14776,10 @@ function editorDocMetaSummary(doc,view){
   if(doc.watching)parts.push('持续关注');
   if(view.reminderEnabled)parts.push('提醒已开');
   if(doc.location?.name)parts.push(doc.location.name);
+  if(doc.projectName)parts.push('项目 '+doc.projectName);
+  if(doc.clientName)parts.push('客户 '+doc.clientName);
+  if(REPORT_STATUS_LABELS[doc.reportStatus])parts.push(REPORT_STATUS_LABELS[doc.reportStatus]);
+  if(doc.includeInReport===false)parts.push('不纳入报告');
   return esc(metaSummaryText(parts));
 }
 function editorTodoMetaSummary(td,view){
@@ -14389,6 +14789,10 @@ function editorTodoMetaSummary(td,view){
   if(view.reminderEnabled)parts.push('提醒已开');
   if(view.checked)parts.push('已完成');
   if(td.location?.name)parts.push(td.location.name);
+  if(td.projectName)parts.push('项目 '+td.projectName);
+  if(td.clientName)parts.push('客户 '+td.clientName);
+  if(REPORT_STATUS_LABELS[td.reportStatus])parts.push(REPORT_STATUS_LABELS[td.reportStatus]);
+  if(td.includeInReport===false)parts.push('不纳入报告');
   return esc(metaSummaryText(parts));
 }
 function selectDocRow(id){
@@ -14447,6 +14851,7 @@ function renderMid(){
       `:`<div class="mm-it mm-due">到期 <input type="datetime-local" class="mm-inp" id="mt-due" value="${view.dueLocal}"></div>`}
       <label class="mm-it mm-check"><input id="mt-rem-enabled" type="checkbox" ${view.reminderEnabled?'checked':''} onchange="toggleCurrentDocReminder(this.checked)"> 开启提醒</label>
       <div class="mm-it mm-rem">提前 <input type="number" class="mm-inp rem-value" id="mt-rem" min="0" step="1" value="${reminder.value}" placeholder="0" title="提前提醒时间" ${view.reminderEnabled?'':'disabled'}><select class="mm-sel rem-unit" id="mt-rem-unit" title="提醒单位" ${view.reminderEnabled?'':'disabled'}>${reminderUnitOptions(reminder.unit)}</select></div>
+      ${reportMetaFieldsHtml('mt',doc)}
       ${locationMetaHtml('mt',doc.location,'doc')}
       <div class="mm-it wt-meta">心血计时 ${renderWorkTimerEditorActions(doc,'doc')}</div>
       </div>
@@ -14559,12 +14964,13 @@ function renderTodoMid(col){
       ${view.dueLocal?`<div class="mm-it mm-due">截止 <input type="datetime-local" class="mm-inp" id="mt-todo-due" value="${view.dueLocal}"><button class="meta-mini-btn" type="button" onclick="clearTodoDueEditor()">×</button></div>`:`<button class="meta-action-btn" type="button" onclick="enableTodoDueEditor()">＋ 设截止时间</button>`}
       <div class="mm-it">重复 <select class="mm-sel" id="mt-todo-repeat"><option value="none" ${(td.repeatRule||'none')==='none'?'selected':''}>不重复</option><option value="daily" ${td.repeatRule==='daily'?'selected':''}>每天</option><option value="weekly" ${td.repeatRule==='weekly'?'selected':''}>每周</option><option value="monthly" ${td.repeatRule==='monthly'?'selected':''}>每月</option></select></div>
       ${view.reminderEnabled?`<div class="mm-it mm-rem">提前 <input type="number" class="mm-inp rem-value" id="mt-todo-rem" min="0" step="1" value="${reminder.value}" placeholder="0" title="提前提醒时间"><select class="mm-sel rem-unit" id="mt-todo-rem-unit" title="提醒单位">${reminderUnitOptions(reminder.unit)}</select><button class="meta-mini-btn" type="button" onclick="clearTodoReminderEditor()">×</button></div>`:`<button class="meta-action-btn" type="button" onclick="enableTodoReminderEditor()">＋ 添加提醒</button>`}
+      ${reportMetaFieldsHtml('mt-todo',td)}
       ${locationMetaHtml('mt-todo',td.location,'todo')}
       <div class="mm-it wt-meta">心血计时 ${renderWorkTimerEditorActions(td,'todo')}</div>
       </div>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin:12px 2px;color:var(--ink2);font-size:13px">
-      <input id="mt-todo-checked" type="checkbox" ${view.checked?'checked':''} style="width:16px;height:16px"> 已完成
+      <input id="mt-todo-checked" type="checkbox" ${view.checked?'checked':''} onchange="setCurrentTodoCheckedEditor(this.checked)" style="width:16px;height:16px"> 已完成
     </label>
     <div class="empty-r" style="text-align:left">待办事项会同步显示在当天日历、右侧列表和每日复盘的待办事项节点中。</div>
   `;
@@ -15096,6 +15502,7 @@ function syncCurrentDocFromEditor(){
   const tv=document.getElementById('mt-tag')?.value;curDoc.tags=tv?[tv]:[];
   const checked=document.getElementById('mt-doc-checked');if(checked)curDoc.checked=checked.checked;
   const watching=document.getElementById('mt-watching');if(watching)curDoc.watching=watching.checked;
+  readReportFields('mt',curDoc);
   curDoc.location=readLocationFields('mt');
   if(curDoc.type==='note'){
     const r=document.getElementById('mt-rich');
@@ -15107,6 +15514,8 @@ function syncCurrentDocFromEditor(){
 function setCurrentDocChecked(checked){
   if(!curDoc)return;
   curDoc.checked=!!checked;
+  syncReportStatusFromChecked(curDoc,curDoc.checked);
+  const status=document.getElementById('mt-report-status');if(status)status.value=curDoc.reportStatus;
   curDoc.updatedAt=new Date().toISOString();
   saveS();renderCal();renderDayOutline();renderRight();
 }
@@ -15183,7 +15592,7 @@ function flushEditorBeforeSwitch(nextId,switchFn){
   return typeof switchFn==='function'?switchFn():undefined;
 }
 function bindTodoEditorAutoSave(){
-  ['mt-todo-tag','mt-todo-notebook','mt-todo-section','mt-todo-pri','mt-todo-due','mt-todo-repeat','mt-todo-rem','mt-todo-rem-unit','mt-todo-checked','mt-todo-loc-name'].forEach(id=>{
+  ['mt-todo-tag','mt-todo-notebook','mt-todo-section','mt-todo-pri','mt-todo-due','mt-todo-repeat','mt-todo-rem','mt-todo-rem-unit','mt-todo-checked','mt-todo-loc-name','mt-todo-project','mt-todo-client','mt-todo-report-status','mt-todo-report-deadline','mt-todo-next-action','mt-todo-include-report'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el||el._menoteAutosaveBound)return;
     el._menoteAutosaveBound=true;
@@ -15196,8 +15605,14 @@ function scheduleTodoEditorSave(){
   clearTimeout(window._todoEditorSaveTimer);
   window._todoEditorSaveTimer=setTimeout(()=>{renderCal();renderDayOutline();renderRight();renderReminderCenter();},500);
 }
+function setCurrentTodoCheckedEditor(checked){
+  if(!curTodo)return;
+  curTodo.checked=!!checked;
+  syncReportStatusFromChecked(curTodo,curTodo.checked);
+  const status=document.getElementById('mt-todo-report-status');if(status)status.value=curTodo.reportStatus;
+}
 function bindEditorAutoSave(){
-  ['mt-tag','mt-pri','mt-watching','mt-due','mt-start','mt-end','mt-repeat','mt-rem-enabled','mt-rem','mt-rem-unit','mt-loc-name'].forEach(id=>{
+  ['mt-tag','mt-pri','mt-watching','mt-due','mt-start','mt-end','mt-repeat','mt-rem-enabled','mt-rem','mt-rem-unit','mt-loc-name','mt-project','mt-client','mt-report-status','mt-report-deadline','mt-next-action','mt-include-report'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el||el._menoteAutosaveBound)return;
     el._menoteAutosaveBound=true;
@@ -15319,6 +15734,7 @@ function saveMidTodo({silent=false,render=true}={}){
   curTodo.reminderEnabled=curTodo.reminderEnabled===true&&!!curTodo.due;
   const tv=document.getElementById('mt-todo-tag')?.value;curTodo.tags=tv?[tv]:[];
   const assignment=validNotebookAssignment(document.getElementById('mt-todo-notebook')?.value,document.getElementById('mt-todo-section')?.value);curTodo.notebookId=assignment.notebookId;curTodo.sectionId=assignment.sectionId;
+  readReportFields('mt-todo',curTodo);
   curTodo.location=readLocationFields('mt-todo');
   curTodo.checked=!!document.getElementById('mt-todo-checked')?.checked;
   curTodo.updatedAt=new Date().toISOString();
@@ -15838,7 +16254,7 @@ function selectNewDocTitle(){
   },0);
 }
 function newDoc(type){const doc=mkDoc(type);flushEditorBeforeSwitch(doc.id,()=>{S.docs.push(doc);if(doc.type==='note')rememberNoteDefaults(doc);saveS();curDoc=doc;curTodo=null;renderCal();renderDayOutline();renderMid();renderRight();selectNewDocTitle();});}
-function toggleDocChecked(id){const doc=S.docs.find(d=>d.id===id&&!isDocTrash(d));if(!doc)return;doc.checked=!doc.checked;doc.updatedAt=new Date().toISOString();saveS();renderCal();renderDayOutline();renderRight();if(curDoc&&curDoc.id===id)renderMid();}
+function toggleDocChecked(id){const doc=S.docs.find(d=>d.id===id&&!isDocTrash(d));if(!doc)return;doc.checked=!doc.checked;syncReportStatusFromChecked(doc,doc.checked);doc.updatedAt=new Date().toISOString();saveS();renderCal();renderDayOutline();renderRight();if(curDoc&&curDoc.id===id)renderMid();}
 function getDailyReviewDoc(date){
   let doc=S.docs.find(d=>!isDocTrash(d)&&!isDocArchived(d)&&d.type==='memo'&&d.date===date&&/^每日复盘/.test(d.title||''));
   if(doc)return doc;
@@ -15921,6 +16337,15 @@ function fillTodoModalReminder(td={}){
   if(enabled)enabled.checked=td.reminderEnabled===true;
   toggleTodoModalReminder(td.reminderEnabled===true);
 }
+function fillTodoModalReport(td={}){
+  const project=document.getElementById('td-project'),client=document.getElementById('td-client'),next=document.getElementById('td-next-action'),status=document.getElementById('td-report-status'),deadline=document.getElementById('td-report-deadline'),include=document.getElementById('td-include-report');
+  if(project)project.value=td.projectName||'';
+  if(client)client.value=td.clientName||'';
+  if(next)next.value=td.nextAction||'';
+  if(status){status.innerHTML=reportStatusOptions(td.reportStatus||'planned');status.value=td.reportStatus||'planned';}
+  if(deadline)deadline.value=localDateTimeValue(td.reportDeadline);
+  if(include)include.checked=td.includeInReport!==false;
+}
 function toggleTodoModalReminder(checked){
   const rem=document.getElementById('td-rem'),unit=document.getElementById('td-rem-unit');
   if(rem)rem.disabled=!checked;
@@ -15957,11 +16382,11 @@ function rollOverOverdueTodos(now=new Date()){
   });
   if(changed)saveS();
 }
-function newTodo(){tdId=null;const title=document.getElementById('td-title'),defaults=taskCreationDefaults();title.value='';fillTagSel('td-tag',defaults.tag);fillTodoModalAssignment(defaults);fillTodoModalReminder(defaultTodoReminderDraft());const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
-function openTdEdit(id){const td=S.todos.find(t=>t.id===id&&!isTodoTrash(t));if(!td)return;tdId=id;const title=document.getElementById('td-title');title.value=td.title;fillTagSel('td-tag',td.tags&&td.tags[0]);fillTodoModalAssignment(td);fillTodoModalReminder(td);const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
-function saveTodo(){const t=document.getElementById('td-title').value.trim();if(!t){notify('请输入标题');return;}const tv=document.getElementById('td-tag').value,notebookId=document.getElementById('td-notebook').value||DEFAULT_NOTEBOOK_ID,sectionId=document.getElementById('td-section').value||DEFAULT_SECTION_ID,dueValue=document.getElementById('td-due')?.value||'',remEnabled=!!document.getElementById('td-rem-enabled')?.checked,repeatRule=document.getElementById('td-repeat')?.value||'none';const due=dueValue?new Date(dueValue).toISOString():'',reminderLead=remEnabled?reminderLeadMinutes(document.getElementById('td-rem')?.value,document.getElementById('td-rem-unit')?.value):0;let td=null;if(tdId){td=S.todos.find(x=>x.id===tdId);if(td){td.title=t;td.tags=tv?[tv]:[];td.notebookId=notebookId;td.sectionId=sectionId;td.due=due;td.repeatRule=repeatRule;td.reminderLead=reminderLead;td.reminderEnabled=remEnabled&&!!due;td.status='open';td.deleted=false;td.updatedAt=new Date().toISOString();}}else{td=window.MeNoteRuntime.integrations.recordDefaults.createTodo({id:uid('t'),title:t,date:selD,due,repeatRule,reminderLead,reminderEnabled:remEnabled&&!!due,priority:'normal',tags:tv?[tv]:[],notebookId,sectionId,location:null,checked:false,status:'open',deleted:false,sourceDocId:'',sourceNodeId:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});S.todos.push(td);}if(td){rememberTaskDefaults(td);syncTodoToDailyReview(td);}saveS();closeTodo();renderCal();renderDayOutline();renderRight();renderReminderCenter();notify('待办事项已保存');}
+function newTodo(){tdId=null;const title=document.getElementById('td-title'),defaults=taskCreationDefaults();title.value='';fillTagSel('td-tag',defaults.tag);fillTodoModalAssignment(defaults);fillTodoModalReminder(defaultTodoReminderDraft());fillTodoModalReport({reportStatus:'planned',includeInReport:true});const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
+function openTdEdit(id){const td=S.todos.find(t=>t.id===id&&!isTodoTrash(t));if(!td)return;tdId=id;const title=document.getElementById('td-title');title.value=td.title;fillTagSel('td-tag',td.tags&&td.tags[0]);fillTodoModalAssignment(td);fillTodoModalReminder(td);fillTodoModalReport(td);const details=document.querySelector('#todo-ov .todo-capture-details');if(details)details.open=false;document.getElementById('todo-ov').classList.add('open');setTimeout(()=>title.focus(),0);}
+function saveTodo(){const t=document.getElementById('td-title').value.trim();if(!t){notify('请输入标题');return;}const tv=document.getElementById('td-tag').value,notebookId=document.getElementById('td-notebook').value||DEFAULT_NOTEBOOK_ID,sectionId=document.getElementById('td-section').value||DEFAULT_SECTION_ID,dueValue=document.getElementById('td-due')?.value||'',remEnabled=!!document.getElementById('td-rem-enabled')?.checked,repeatRule=document.getElementById('td-repeat')?.value||'none',projectName=document.getElementById('td-project')?.value.trim()||'',clientName=document.getElementById('td-client')?.value.trim()||'',nextAction=document.getElementById('td-next-action')?.value.trim()||'',reportStatus=document.getElementById('td-report-status')?.value||'planned',reportDeadlineValue=document.getElementById('td-report-deadline')?.value||'',includeInReport=document.getElementById('td-include-report')?.checked!==false;const due=dueValue?new Date(dueValue).toISOString():'',reportDeadline=reportDeadlineValue?new Date(reportDeadlineValue).toISOString():'',reminderLead=remEnabled?reminderLeadMinutes(document.getElementById('td-rem')?.value,document.getElementById('td-rem-unit')?.value):0;let td=null;if(tdId){td=S.todos.find(x=>x.id===tdId);if(td){Object.assign(td,{title:t,tags:tv?[tv]:[],notebookId,sectionId,due,repeatRule,reminderLead,reminderEnabled:remEnabled&&!!due,projectName,clientName,nextAction,reportStatus,reportDeadline,includeInReport,status:'open',deleted:false,updatedAt:new Date().toISOString()});}}else{td=window.MeNoteRuntime.integrations.recordDefaults.createTodo({id:uid('t'),title:t,date:selD,due,repeatRule,reminderLead,reminderEnabled:remEnabled&&!!due,priority:'normal',tags:tv?[tv]:[],notebookId,sectionId,location:null,projectName,clientName,nextAction,reportStatus,reportDeadline,includeInReport,checked:false,status:'open',deleted:false,sourceDocId:'',sourceNodeId:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});S.todos.push(td);}if(td){rememberTaskDefaults(td);syncTodoToDailyReview(td);}saveS();closeTodo();renderCal();renderDayOutline();renderRight();renderReminderCenter();notify('待办事项已保存');}
 function closeTodo(){document.getElementById('todo-ov').classList.remove('open');tdId=null;}
-function toggleTodo(id){const td=S.todos.find(t=>t.id===id);if(td){td.checked=!td.checked;td.updatedAt=new Date().toISOString();syncTodoToDailyReview(td);saveS();renderDayOutline();renderCal();renderRight();if(curTodo&&curTodo.id===id)renderMid();}}
+function toggleTodo(id){const td=S.todos.find(t=>t.id===id);if(td){td.checked=!td.checked;syncReportStatusFromChecked(td,td.checked);td.updatedAt=new Date().toISOString();syncTodoToDailyReview(td);saveS();renderDayOutline();renderCal();renderRight();if(curTodo&&curTodo.id===id)renderMid();}}
 function deleteTodo(id){const td=S.todos.find(t=>t.id===id);if(!td)return;td.status='trash';td.deleted=true;td.updatedAt=new Date().toISOString();removeTodoFromDailyReview(id);if(curTodo&&curTodo.id===id)curTodo=null;saveS();renderDayOutline();renderCal();renderRight();renderMid();notify('已移至回收站');}
 function restoreTodo(id){const td=S.todos.find(t=>t.id===id);if(!td)return;td.status='open';td.deleted=false;td.updatedAt=new Date().toISOString();syncTodoToDailyReview(td);saveS();renderDayOutline();renderCal();renderRight();notify('已恢复待办事项');}
 function deleteTodoForever(id){const i=S.todos.findIndex(t=>t.id===id);if(i<0)return;S.todos.splice(i,1);removeTodoFromDailyReview(id);if(curTodo&&curTodo.id===id)curTodo=null;saveS();renderDayOutline();renderCal();renderRight();renderMid();notify('已彻底删除');}
@@ -16244,6 +16669,168 @@ async function uploadLatestBackupByEmail(){
   window.location.href=`mailto:?subject=${subject}&body=${body}`;
   normalizeSettings();S.settings.lastUploadAt=new Date().toISOString();S.settings.lastUploadTarget='邮件（手工附加下载文件）';saveS();
   notify('已下载最新备份并打开邮件，请将 JSON 文件作为附件加入邮件',6000);
+}
+
+// source: src/features/ai-export.js
+// ── AI ANALYSIS EXPORT (CROSS-PLATFORM V2) ────────────────────
+function isMacAiExportPreview(){
+  const local=['127.0.0.1','localhost'].includes(location.hostname)||location.protocol==='file:';
+  return local&&new URLSearchParams(location.search).get('mac-ai-preview')==='1';
+}
+function isAiExportSupported(){
+  const canShare=typeof navigator!=='undefined'&&typeof navigator.share==='function'&&typeof File==='function';
+  return typeof window.menoteNative?.exportAnalysis==='function'||typeof window.showSaveFilePicker==='function'||canShare||typeof Blob!=='undefined'&&typeof URL!=='undefined'&&typeof URL.createObjectURL==='function'||isMacAiExportPreview();
+}
+function aiExportService(){return window.MeNoteRuntime.integrations.aiAnalysisExports;}
+function aiExportPeriod(){
+  return aiExportService().resolvePeriod(document.getElementById('ai-range')?.value||'this-week',{
+    from:document.getElementById('ai-from')?.value||'',to:document.getElementById('ai-to')?.value||''
+  });
+}
+function setAiExportPeriod(period){
+  const from=document.getElementById('ai-from'),to=document.getElementById('ai-to');
+  if(from)from.value=period.from||fmtD(new Date());
+  if(to)to.value=period.to||fmtD(new Date());
+  const custom=period.preset==='custom';
+  if(from)from.disabled=!custom;if(to)to.disabled=!custom;
+}
+function refreshAiExportNotebookSelect(selectedNotebook='all',selectedSection='all'){
+  normalizeNotebooks();
+  const notebook=document.getElementById('ai-notebook'),section=document.getElementById('ai-section');
+  if(!notebook||!section)return;
+  const notebookId=selectedNotebook==='all'||S.notebooks.some(book=>book.id===selectedNotebook)?selectedNotebook:'all';
+  notebook.innerHTML='<option value="all">全部笔记本</option>'+S.notebooks.map(book=>`<option value="${esc(book.id)}">${esc(book.name||'未命名笔记本')}</option>`).join('');
+  notebook.value=notebookId;
+  if(notebookId==='all'){
+    section.innerHTML='<option value="all">全部分区</option>';
+    section.value='all';section.disabled=true;return;
+  }
+  const sections=notebookUiSections(notebookId);
+  section.innerHTML='<option value="all">全部分区</option>'+sections.map(item=>`<option value="${esc(item.id)}">${esc(item.name||'未分区')}</option>`).join('');
+  section.value=selectedSection==='all'||sections.some(item=>item.id===selectedSection)?selectedSection:'all';
+  section.disabled=false;
+}
+function changeAiExportNotebook(){
+  refreshAiExportNotebookSelect(document.getElementById('ai-notebook')?.value||'all','all');
+  refreshAiExportPreview();
+}
+function aiExportOptions(){
+  const period=aiExportPeriod();
+  return{
+    preset:period.preset,from:period.from,to:period.to,
+    reportType:document.getElementById('ai-report-type')?.value||'weekly',
+    types:{
+      memo:!!document.getElementById('ai-type-memo')?.checked,
+      note:!!document.getElementById('ai-type-note')?.checked,
+      todo:!!document.getElementById('ai-type-todo')?.checked
+    },
+    includeCompleted:!!document.getElementById('ai-status-completed')?.checked,
+    includeOpen:!!document.getElementById('ai-status-open')?.checked,
+    includeBody:!!document.getElementById('ai-include-body')?.checked,
+    includeLocation:!!document.getElementById('ai-include-location')?.checked,
+    includeExactTime:!!document.getElementById('ai-include-time')?.checked,
+    redactSensitive:!!document.getElementById('ai-redact-sensitive')?.checked,
+    notebookId:document.getElementById('ai-notebook')?.value||'all',
+    sectionId:document.getElementById('ai-section')?.value||'all',
+    productVersion:APP_VERSION
+  };
+}
+function buildAiAnalysisPayload(){return aiExportService().build(S,aiExportOptions());}
+function refreshAiExportPreview(){
+  const preview=document.getElementById('ai-export-preview');if(!preview)return;
+  const payload=buildAiAnalysisPayload(),summary=payload.summary;
+  preview.innerHTML=`<strong>${summary.totalRecords} 条记录</strong><span>${esc(payload.period.label)}</span><span>归属 ${esc(payload.selection.scope.label)}</span><span>日程 ${summary.byType['日程']||0} · 笔记 ${summary.byType['笔记']||0} · 待办 ${summary.byType['待办事项']||0}</span><span>已完成 ${summary.completedRecords} · 未完成 ${summary.openRecords}${summary.completionRate===null?'':` · 完成率 ${summary.completionRate}%`}</span>${summary.excludedFromReportCount?`<span>另有 ${summary.excludedFromReportCount} 条已标记“不纳入报告”</span>`:''}`;
+  const button=document.getElementById('ai-export-submit');if(button)button.disabled=!summary.totalRecords;
+}
+function changeAiExportRange(){
+  const value=document.getElementById('ai-range')?.value||'this-week';
+  setAiExportPeriod(aiExportService().resolvePeriod(value));
+  const report=document.getElementById('ai-report-type');
+  if(report&&['this-week','last-week'].includes(value))report.value='weekly';
+  if(report&&['this-month','last-month'].includes(value))report.value='monthly';
+  refreshAiExportPreview();
+}
+function openAiAnalysisExport(){
+  if(!isAiExportSupported()){notify('当前环境不支持保存 AI 分析文件');return;}
+  closeDataSettings();
+  const range=document.getElementById('ai-range');if(range)range.value='this-week';
+  setAiExportPeriod(aiExportService().resolvePeriod('this-week'));
+  const report=document.getElementById('ai-report-type');if(report)report.value='weekly';
+  refreshAiExportNotebookSelect('all','all');
+  refreshAiExportPreview();
+  const overlay=document.getElementById('ai-export-overlay');
+  overlay?.classList.add('open');overlay?.setAttribute('aria-hidden','false');
+}
+function closeAiAnalysisExport(){
+  const overlay=document.getElementById('ai-export-overlay');
+  overlay?.classList.remove('open');overlay?.setAttribute('aria-hidden','true');
+}
+function aiExportFilename(payload){
+  const range=payload.period.preset==='all'?'all':`${payload.period.from}_${payload.period.to}`;
+  return `menote-ai-analysis-${payload.report.type}-${range}.json`;
+}
+function downloadAiAnalysis(content,filename){
+  const blob=new Blob([content],{type:'application/json;charset=utf-8'}),link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download=filename;link.style.display='none';document.body.appendChild(link);link.click();
+  setTimeout(()=>{URL.revokeObjectURL(link.href);link.remove();},500);
+  return{ok:true,path:filename};
+}
+async function saveAiAnalysisFile(content,filename){
+  if(typeof window.menoteNative?.exportAnalysis==='function')return window.menoteNative.exportAnalysis(content,filename);
+  if(isMacAiExportPreview()){
+    window.__menoteAiExportPreview={filename,content};
+    return{ok:true,path:filename};
+  }
+  if(typeof window.showSaveFilePicker==='function'){
+    try{
+      const handle=await window.showSaveFilePicker({
+        suggestedName:filename,
+        types:[{description:'咪历 AI 分析 JSON',accept:{'application/json':['.json']}}]
+      });
+      const writable=await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      return{ok:true,path:handle.name||filename,saveMethod:'file-picker'};
+    }catch(error){
+      if(error.name==='AbortError')return{ok:false,canceled:true};
+      console.warn('AI analysis save picker unavailable, using download fallback',error);
+    }
+  }
+  if(typeof navigator!=='undefined'&&typeof navigator.share==='function'&&typeof File==='function'){
+    try{
+      const file=new File([content],filename,{type:'application/json'});
+      if(!navigator.canShare||navigator.canShare({files:[file]})){
+        await navigator.share({title:'咪历 AI 分析文件',text:'保存或分享这份咪历 AI 分析 JSON',files:[file]});
+        return{ok:true,path:filename,saveMethod:'system-share'};
+      }
+    }catch(error){
+      if(error.name==='AbortError')return{ok:false,canceled:true};
+      console.warn('AI analysis system share unavailable, using download fallback',error);
+    }
+  }
+  return{...downloadAiAnalysis(content,filename),saveMethod:'download'};
+}
+async function exportAiAnalysisFile(){
+  const options=aiExportOptions();
+  if(!Object.values(options.types).some(Boolean)){notify('请至少选择一种数据类型');return;}
+  if((options.types.memo||options.types.todo)&&!options.includeCompleted&&!options.includeOpen){notify('日程和待办事项请至少选择一种完成状态');return;}
+  const payload=aiExportService().build(S,options);
+  if(!payload.records.length){notify('当前筛选范围内没有可导出的记录');return;}
+  const filename=aiExportFilename(payload),content=safeJsonStringify(payload);
+  const button=document.getElementById('ai-export-submit'),buttonText=button?.textContent||'选择位置并导出';
+  if(button){button.disabled=true;button.textContent='正在保存…';}
+  try{
+    const result=await saveAiAnalysisFile(content,filename);
+    if(!result||result.canceled){notify('已取消导出');return;}
+    if(result.ok===false||result.error)throw new Error(result.error||'保存失败');
+    normalizeSettings();
+    S.settings.lastAiExportAt=new Date().toISOString();
+    S.settings.lastAiExportTarget=result.path||filename;
+    saveS();
+    refreshAiExportPreview();
+    notify(`✅ 已导出 AI 分析文件（${payload.records.length} 条记录），可以继续导出`,5000);
+  }catch(error){notify('AI 分析文件导出失败：'+error.message,5000);}
+  finally{if(button){button.disabled=false;button.textContent=buttonText;}}
 }
 
 // source: src/core/reminder.js
@@ -17285,6 +17872,7 @@ function fixedDockIcon(item){
   if(item.action==='note')return '<span class="ios-app-icon ios-notes-icon"><i></i><i></i><i></i></span>';
   if(item.action==='todo')return '<span class="ios-app-icon ios-reminders-icon"><i></i><i></i><i></i></span>';
   if(item.action==='calc')return '<span class="ios-app-icon ios-calculator-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+  if(item.action==='ai-analysis')return '<span class="ios-app-icon ios-ai-icon"><b>AI</b></span>';
   if(item.action==='backup')return '<span class="ios-app-icon ios-backup-icon"><i></i></span>';
   return `<span class="qd-ic">${item.icon}</span>`;
 }
@@ -17309,6 +17897,7 @@ function runDockAction(action){
   else if(action==='data-center')openDataSettings();
   else if(action==='sync')syncNow();
   else if(action==='calc')openCalculator();
+  else if(action==='ai-analysis')openAiAnalysisExport();
 }
 function openDockShortcutModal(id=''){
   normalizeSettings();
@@ -18877,6 +19466,7 @@ const MOBILE_MENU_ITEMS=[
   {icon:'🔔',label:'提醒',action:'due'},
   {icon:'📋',label:'模板',action:'tpl'},
   {icon:'🏷️',label:'标签',action:'tags'},
+  {icon:'✨',label:'AI 分析',action:'ai-analysis'},
   {icon:'💾',label:'备份 / 恢复',action:'backup'},
   {icon:'👤',label:'个人信息',action:'profile'}
 ];
@@ -18904,6 +19494,7 @@ function handleMobileMenuAction(action){
   if(action==='due'){mobSwitch('right');setRightTab('due');renderRight();return;}
   if(action==='tpl'){mobSwitch('right');setRightTab('templates');renderRight();return;}
   if(action==='tags'){openTagMgr();return;}
+  if(action==='ai-analysis'){openAiAnalysisExport();return;}
   if(action==='backup'){openDataSettings();return;}
   if(action==='profile'){openProfile();}
 }
@@ -19027,7 +19618,7 @@ document.addEventListener('DOMContentLoaded',init);
   <img src="" alt="preview">
 </div>
 
-<div id="ver-badge">MeNote v0.12.0-rc.14-demo.20260618.1</div>
+<div id="ver-badge">MeNote v0.12.0-rc.18-demo.20260714.4</div>
 
 <!-- GITHUB SYNC SETTINGS -->
 <div class="scrim" id="gh-overlay" data-module="OVERLAY.GITHUB_SYNC">
@@ -19118,6 +19709,49 @@ document.addEventListener('DOMContentLoaded',init);
       </section>
     </div>
     <div class="m-foot"><button class="btn" id="dc-internal-license" onclick="openLicenseSettings()">权限</button><button class="btn" onclick="closeDataSettings()">关闭</button><button class="btn primary" id="dc-sync-now" onclick="syncPush()">立即同步</button></div>
+  </div>
+</div>
+
+<!-- AI ANALYSIS EXPORT · CROSS-PLATFORM V2 -->
+<div class="scrim" id="ai-export-overlay" data-module="OVERLAY.AI_ANALYSIS_EXPORT" aria-hidden="true">
+  <div class="modal wide ai-export-modal">
+    <div class="m-head"><span class="t">制作 AI 分析文件</span><button class="modal-close x" onclick="closeAiAnalysisExport()">✕</button></div>
+    <div class="m-body ai-export-body">
+      <div class="ai-export-intro"><strong>不会连接任何 AI，也不会自动上传数据。</strong><span>咪历只在本机生成一个 JSON 文件，由你自行交给 ChatGPT、Claude 或其他 AI。</span></div>
+      <section class="ai-export-group">
+        <div class="ai-export-group-title">分析目标与时间</div>
+        <div class="ai-export-fields">
+          <label><span>报告类型</span><select id="ai-report-type" onchange="refreshAiExportPreview()"><option value="weekly">周报</option><option value="monthly">月报</option><option value="review">阶段复盘</option><option value="planning">行动计划</option></select></label>
+          <label><span>时间范围</span><select id="ai-range" onchange="changeAiExportRange()"><option value="this-week">本周</option><option value="last-week">上周</option><option value="this-month">本月</option><option value="last-month">上月</option><option value="custom">自定义</option><option value="all">全部时间</option></select></label>
+          <label><span>笔记本</span><select id="ai-notebook" onchange="changeAiExportNotebook()"><option value="all">全部笔记本</option></select></label>
+          <label><span>分区</span><select id="ai-section" onchange="refreshAiExportPreview()" disabled><option value="all">全部分区</option></select></label>
+          <label><span>开始日期</span><input id="ai-from" type="date" onchange="refreshAiExportPreview()"></label>
+          <label><span>结束日期</span><input id="ai-to" type="date" onchange="refreshAiExportPreview()"></label>
+        </div>
+      </section>
+      <section class="ai-export-group">
+        <div class="ai-export-group-title">导出内容</div>
+        <div class="ai-export-checks">
+          <label><input id="ai-type-memo" type="checkbox" checked onchange="refreshAiExportPreview()"> 日程</label>
+          <label><input id="ai-type-note" type="checkbox" checked onchange="refreshAiExportPreview()"> 笔记</label>
+          <label><input id="ai-type-todo" type="checkbox" checked onchange="refreshAiExportPreview()"> 待办事项</label>
+          <label><input id="ai-status-completed" type="checkbox" checked onchange="refreshAiExportPreview()"> 已完成</label>
+          <label><input id="ai-status-open" type="checkbox" checked onchange="refreshAiExportPreview()"> 未完成</label>
+        </div>
+      </section>
+      <section class="ai-export-group">
+        <div class="ai-export-group-title">内容与隐私</div>
+        <div class="ai-export-options">
+          <label><input id="ai-include-body" type="checkbox" checked onchange="refreshAiExportPreview()"><span><strong>包含正文与大纲</strong><small>分析质量更高；附件和图片始终不会导出</small></span></label>
+          <label><input id="ai-include-time" type="checkbox" checked onchange="refreshAiExportPreview()"><span><strong>包含具体起止与到期时间</strong><small>用于分析时间安排和逾期事项</small></span></label>
+          <label><input id="ai-include-location" type="checkbox" onchange="refreshAiExportPreview()"><span><strong>包含地点名称</strong><small>默认关闭，不包含经纬度</small></span></label>
+          <label><input id="ai-redact-sensitive" type="checkbox" checked onchange="refreshAiExportPreview()"><span><strong>自动隐藏邮箱、手机号和网页链接</strong><small>姓名等复杂信息仍需在导出后自行检查</small></span></label>
+        </div>
+      </section>
+      <div class="ai-export-preview" id="ai-export-preview"></div>
+      <div class="ai-export-warning">导出前请确认内容适合交给你选择的 AI 服务。不同 AI 服务的数据保存和隐私政策可能不同。</div>
+    </div>
+    <div class="m-foot"><button class="btn" onclick="closeAiAnalysisExport()">取消</button><button class="btn primary" id="ai-export-submit" onclick="exportAiAnalysisFile()">选择位置并导出</button></div>
   </div>
 </div>
 
